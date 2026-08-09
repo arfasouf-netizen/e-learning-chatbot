@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tableau de bord Admin - E-Learning{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        transition: all 0.3s;
+        height: 100%;
+        border-left: 4px solid #4F46E5;
+    }
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    .stat-card .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1F2937;
+        margin-bottom: 2px;
+    }
+    .stat-card .stat-label {
+        font-size: 0.9rem;
+        color: #6B7280;
+        font-weight: 500;
+    }
+    .stat-card .stat-icon {
+        font-size: 1.8rem;
+        opacity: 0.3;
+    }
+    .stat-card.primary { border-left-color: #4F46E5; }
+    .stat-card.success { border-left-color: #10B981; }
+    .stat-card.warning { border-left-color: #F59E0B; }
+    .stat-card.danger { border-left-color: #EF4444; }
+    .stat-card.info { border-left-color: #3B82F6; }
+    .stat-card.purple { border-left-color: #8B5CF6; }
+
+    .chart-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        height: 100%;
+    }
+    .chart-card .chart-title {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #1F2937;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .chart-card canvas {
+        max-height: 280px;
+        max-width: 100%;
+    }
+    .list-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #F3F4F6;
+    }
+    .list-item:last-child {
+        border-bottom: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ===== EN-TÊTE ===== -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">👑 Tableau de bord administrateur</h1>
+        <a href="{% url 'admin:index' %}" class="btn btn-outline-primary">
+            <i class="fas fa-cog"></i> Administration Django
+        </a>
+    </div>
+
+    <!-- ===== CARTES STATISTIQUES ===== -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card primary">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_users }}</div>
+                        <div class="stat-label">👤 Utilisateurs</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card success">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_enseignants }}</div>
+                        <div class="stat-label">👨‍🏫 Enseignants</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card info">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_etudiants }}</div>
+                        <div class="stat-label">👨‍🎓 Étudiants</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card purple">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ abonnements_actifs }}</div>
+                        <div class="stat-label">✅ Abonnements actifs</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-crown"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DEUXIÈME LIGNE ===== -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card warning">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_cours }}</div>
+                        <div class="stat-label">📚 Cours</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card danger">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_lecons }}</div>
+                        <div class="stat-label">📖 Leçons</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card primary">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ total_quiz }}</div>
+                        <div class="stat-label">❓ Quiz</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card success">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-number">{{ taux_reussite }}%</div>
+                        <div class="stat-label">🎯 Taux de réussite</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GRAPHIQUES ===== -->
+    <div class="row g-3 mb-4">
+        
+        <!-- Graphique 1 : Inscriptions 7 jours -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-user-plus" style="color: #4F46E5;"></i> Inscriptions (7 derniers jours)
+                </div>
+                <canvas id="inscriptionsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 2 : Cours par catégorie -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-tags" style="color: #10B981;"></i> Cours par catégorie
+                </div>
+                <canvas id="categoriesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 3 : Résultats des quiz -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-check-circle" style="color: #F59E0B;"></i> Résultats des quiz
+                </div>
+                <canvas id="quizChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Graphique 4 : Paiements 7 jours -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-money-bill-wave" style="color: #EF4444;"></i> Paiements (7 derniers jours)
+                </div>
+                <canvas id="paiementsChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== ACTIVITÉS RÉCENTES ===== -->
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-user-plus" style="color: #3B82F6;"></i> Dernières inscriptions
+                </div>
+                <div>
+                    {% for user in dernieres_inscriptions %}
+                        <div class="list-item">
+                            <span><strong>{{ user.username }}</strong></span>
+                            <span class="text-muted small">{{ user.date_joined|date:"d/m/Y H:i" }}</span>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted text-center">Aucune inscription récente</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-credit-card" style="color: #8B5CF6;"></i> Derniers paiements
+                </div>
+                <div>
+                    {% for paiement in paiements_recents %}
+                        <div class="list-item">
+                            <span><strong>{{ paiement.user.username }}</strong> - {{ paiement.abonnement.nom }}</span>
+                            <span class="badge bg-success">{{ paiement.montant }} FCFA</span>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted text-center">Aucun paiement récent</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== CHART.JS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ===== 1. INSCRIPTIONS 7 JOURS =====
+    const ctx1 = document.getElementById('inscriptionsChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: {{ dates_7_jours|safe }},
+            datasets: [{
+                label: 'Inscriptions',
+                data: {{ inscriptions_7_jours|safe }},
+                borderColor: '#4F46E5',
+                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                fill: true,
+                tension: 0.3,
+                pointBackgroundColor: '#4F46E5',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+
+    // ===== 2. COURS PAR CATÉGORIE =====
+    const ctx2 = document.getElementById('categoriesChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: {{ categories_labels|safe }},
+            datasets: [{
+                data: {{ categories_data|safe }},
+                backgroundColor: [
+                    '#4F46E5', '#10B981', '#F59E0B', '#EF4444', 
+                    '#3B82F6', '#8B5CF6', '#EC4899', '#14B8A6'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+
+    // ===== 3. RÉSULTATS DES QUIZ =====
+    const ctx3 = document.getElementById('quizChart').getContext('2d');
+    new Chart(ctx3, {
+        type: 'bar',
+        data: {
+            labels: ['Réussis', 'Échoués'],
+            datasets: [{
+                label: 'Quiz',
+                data: [{{ quiz_reussis }}, {{ quiz_echoues }}],
+                backgroundColor: ['#10B981', '#EF4444'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+
+    // ===== 4. PAIEMENTS 7 JOURS =====
+    const ctx4 = document.getElementById('paiementsChart').getContext('2d');
+    new Chart(ctx4, {
+        type: 'bar',
+        data: {
+            labels: {{ dates_7_jours|safe }},
+            datasets: [{
+                label: 'Paiements',
+                data: {{ paiements_7_jours|safe }},
+                backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                borderColor: '#EF4444',
+                borderWidth: 2,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+
+});
+</script>
+{% endblock %}

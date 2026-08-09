@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Forum - Tous les sujets{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">💬 Forum général</h1>
+    <p class="lead">Retrouvez ici tous les sujets de discussion par cours.</p>
+
+    <div class="row">
+        {% for cours in cours_avec_forum %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ cours.titre }}</h5>
+                        <p class="card-text text-muted">
+                            {{ cours.topics.count }} sujet(s) - 
+                            Dernière activité : {{ cours.topics.first.created_at|date:"d/m/Y" }}
+                        </p>
+                        <a href="{% url 'courses:forum_list' cours.id %}" class="btn btn-primary">
+                            Voir les discussions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Aucun cours n'a encore de sujet de forum. 
+                    <a href="{% url 'courses:course_list' %}">Parcourez les cours</a> et créez un sujet !
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-3">
+        <a href="{% url 'courses:course_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour aux cours
+        </a>
+    </div>
+</div>
+{% endblock %}

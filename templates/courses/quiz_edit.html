@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier le quiz{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">📝 {{ quiz.titre }}</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Leçon :</strong> {{ quiz.lecon.titre }}</p>
+                    <p><strong>Score requis :</strong> {{ quiz.score_pour_reussite }}%</p>
+                    
+                    <hr>
+                    <h5>➕ Ajouter une question</h5>
+                    <form method="post" id="questionForm">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Texte de la question</label>
+                            <input type="text" name="question_text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select name="question_type" class="form-select">
+                                <option value="choix_unique">Choix unique</option>
+                                <option value="choix_multiple">Choix multiple</option>
+                                <option value="vrai_faux">Vrai/Faux</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Points</label>
+                            <input type="number" name="points" class="form-control" value="1" min="1">
+                        </div>
+                        
+                        <h6>Réponses</h6>
+                        <div id="reponsesContainer">
+                            <div class="input-group mb-2">
+                                <input type="text" name="reponses[]" class="form-control" placeholder="Réponse 1">
+                                <div class="input-group-text">
+                                    <input type="checkbox" name="correctes[]" value="0"> Correcte
+                                </div>
+                            </div>
+                            <div class="input-group mb-2">
+                                <input type="text" name="reponses[]" class="form-control" placeholder="Réponse 2">
+                                <div class="input-group-text">
+                                    <input type="checkbox" name="correctes[]" value="1"> Correcte
+                                </div>
+                            </div>
+                            <div class="input-group mb-2">
+                                <input type="text" name="reponses[]" class="form-control" placeholder="Réponse 3">
+                                <div class="input-group-text">
+                                    <input type="checkbox" name="correctes[]" value="2"> Correcte
+                                </div>
+                            </div>
+                            <div class="input-group mb-2">
+                                <input type="text" name="reponses[]" class="form-control" placeholder="Réponse 4">
+                                <div class="input-group-text">
+                                    <input type="checkbox" name="correctes[]" value="3"> Correcte
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="ajouterReponse()">
+                            <i class="fas fa-plus"></i> Ajouter une réponse
+                        </button>
+                        <button type="submit" class="btn btn-success mt-3">
+                            <i class="fas fa-save"></i> Ajouter la question
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📋 Questions ({{ questions.count }})</h5>
+                </div>
+                <div class="card-body">
+                    {% for question in questions %}
+                        <div class="border-bottom pb-2 mb-2">
+                            <strong>{{ forloop.counter }}. {{ question.question }}</strong>
+                            <br>
+                            <small class="text-muted">{{ question.get_type_display }} - {{ question.points }} pts</small>
+                            <br>
+                            <small>
+                                Réponses :
+                                {% for reponse in question.reponses.all %}
+                                    <span class="badge {% if reponse.est_correcte %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {{ reponse.texte }}
+                                    </span>
+                                {% endfor %}
+                            </small>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted">Aucune question pour l'instant.</p>
+                    {% endfor %}
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'courses:course_detail' quiz.lecon.cours.slug %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-arrow-left"></i> Retour au cours
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let reponseCount = 4;
+
+function ajouterReponse() {
+    const container = document.getElementById('reponsesContainer');
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+        <input type="text" name="reponses[]" class="form-control" placeholder="Réponse ${reponseCount + 1}">
+        <div class="input-group-text">
+            <input type="checkbox" name="correctes[]" value="${reponseCount}"> Correcte
+        </div>
+    `;
+    container.appendChild(div);
+    reponseCount++;
+}
+</script>
+{% endblock %}

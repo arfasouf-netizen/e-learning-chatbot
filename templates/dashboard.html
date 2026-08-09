@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'courses:export_data' 'pdf' 'quiz' %}" class="btn btn-danger">
+        <i class="fas fa-file-pdf"></i> Quiz en PDF
+    </a>
+    <a href="{% url 'courses:export_data' 'excel' 'quiz' %}" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Quiz en Excel
+    </a>
+    <a href="{% url 'courses:export_data' 'pdf' 'etudiants' %}" class="btn btn-danger">
+        <i class="fas fa-file-pdf"></i> Étudiants en PDF
+    </a>
+    <a href="{% url 'courses:export_data' 'excel' 'etudiants' %}" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Étudiants en Excel
+    </a>
+</div>
+    <!-- ========== EN-TÊTE ========== -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 fade-in">
+        <h1 class="fw-bold">
+            👋 Bonjour, {{ user.username }}
+            {% if user.is_superuser %}
+                <span class="badge bg-danger ms-2">👑 Admin</span>
+            {% elif user.profile.role == 'enseignant' %}
+                <span class="badge bg-success ms-2">👨‍🏫 Enseignant</span>
+            {% else %}
+                <span class="badge bg-primary ms-2">👨‍🎓 Étudiant</span>
+            {% endif %}
+        </h1>
+        <a href="{% url 'users:profile' %}" class="btn btn-outline-education">
+            <i class="fas fa-user-edit"></i> Modifier le profil
+        </a>
+    </div>
+
+    <!-- ========== STATISTIQUES ========== -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-label">Cours inscrits</div>
+                        <div class="stat-number">{{ cours_inscrits|length }}</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="border-left-color: #10B981;">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-label">Leçons suivies</div>
+                        <div class="stat-number">{{ progressions|length }}</div>
+                    </div>
+                    <div class="stat-icon" style="color: #10B981;"><i class="fas fa-check-circle"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="border-left-color: #F59E0B;">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-label">Cours créés</div>
+                        <div class="stat-number">{{ cours_crees|length }}</div>
+                    </div>
+                    <div class="stat-icon" style="color: #F59E0B;"><i class="fas fa-file-alt"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ENSEIGNANT ========== -->
+    {% if user.profile.role == 'enseignant' or user.is_superuser %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-education">
+                <div class="card-header-education">
+                    <i class="fas fa-file-alt"></i> Mes cours créés
+                </div>
+                <div class="card-body-education">
+                    {% if cours_crees %}
+                        <div class="list-group list-group-flush">
+                            {% for cours in cours_crees %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-3">
+                                    <div>
+                                        <a href="{% url 'courses:course_detail' cours.slug %}" class="fw-bold text-decoration-none text-dark">
+                                            {{ cours.titre }}
+                                        </a>
+                                        <br>
+                                        <small class="text-muted">
+                                            <i class="fas fa-book me-1"></i> {{ cours.lecons.count }} leçons
+                                        </small>
+                                    </div>
+                                    <div>
+                                        {% if cours.est_publie %}
+                                            <span class="badge bg-success">✅ Publié</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">📝 Brouillon</span>
+                                        {% endif %}
+                                        <a href="{% url 'courses:course_detail' cours.slug %}" class="btn btn-sm btn-outline-education ms-2">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="mt-3">
+                            <a href="{% url 'courses:my_courses' %}" class="btn btn-outline-education">
+                                <i class="fas fa-list"></i> Voir tous mes cours
+                            </a>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Vous n'avez pas encore créé de cours.</p>
+                        <a href="{% url 'courses:course_create' %}" class="btn btn-primary-education">
+                            <i class="fas fa-plus"></i> Créer mon premier cours
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ========== ADMIN ========== -->
+    {% if user.is_superuser %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-education" style="border: 2px solid #EF4444;">
+                <div class="card-header-education" style="background: linear-gradient(135deg, #EF4444, #DC2626);">
+                    <i class="fas fa-crown"></i> Espace Administrateur
+                </div>
+                <div class="card-body-education">
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'courses:admin_dashboard' %}" class="btn btn-primary-education">
+                            <i class="fas fa-chart-bar"></i> 📊 Voir les statistiques
+                        </a>
+                        <a href="{% url 'admin:index' %}" class="btn btn-secondary-education">
+                            <i class="fas fa-cog"></i> ⚙️ Administration Django
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ========== ÉTUDIANT ========== -->
+    {% if user.profile.role == 'etudiant' and not user.is_superuser %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-education">
+                <div class="card-header-education" style="background: linear-gradient(135deg, #3B82F6, #2563EB);">
+                    <i class="fas fa-book-open"></i> Mes cours en cours
+                </div>
+                <div class="card-body-education">
+                    {% if cours_inscrits %}
+                        <div class="list-group list-group-flush">
+                            {% for cours in cours_inscrits %}
+                                <div class="list-group-item border-0 px-0 py-3">
+                                    <a href="{% url 'courses:course_detail' cours.slug %}" class="text-decoration-none text-dark fw-bold">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i> {{ cours.titre }}
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Vous n'êtes inscrit à aucun cours.</p>
+                        <a href="{% url 'courses:course_list' %}" class="btn btn-primary-education">
+                            <i class="fas fa-search"></i> Parcourir les cours
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

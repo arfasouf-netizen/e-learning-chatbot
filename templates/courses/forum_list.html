@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Forum - {{ cours.titre }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>💬 Forum : {{ cours.titre }}</h1>
+        <a href="{% url 'courses:forum_topic_create' cours.id %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nouveau sujet
+        </a>
+    </div>
+
+    <div class="list-group">
+        {% for topic in topics %}
+            <a href="{% url 'courses:forum_topic_detail' topic.id %}" class="list-group-item list-group-item-action">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ topic.titre }}</strong>
+                        <br>
+                        <small class="text-muted">
+                            Par {{ topic.auteur.username }} - {{ topic.created_at|date:"d/m/Y H:i" }}
+                            {% if topic.est_epingle %}
+                                <span class="badge bg-warning ms-2">📌 Épinglé</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                    <span class="badge bg-secondary rounded-pill">{{ topic.nb_reponses }} réponses</span>
+                </div>
+            </a>
+        {% empty %}
+            <p class="text-muted">Aucun sujet dans ce forum. Soyez le premier à créer un sujet !</p>
+        {% endfor %}
+    </div>
+
+    <div class="mt-3">
+        <a href="{% url 'courses:course_detail' cours.slug %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour au cours
+        </a>
+    </div>
+</div>
+{% endblock %}

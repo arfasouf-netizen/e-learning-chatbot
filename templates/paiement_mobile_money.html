@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Paiement Mobile Money{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📱 Paiement Mobile Money</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h5>{{ abonnement.nom }}</h5>
+                        <p class="display-6">{{ abonnement.prix }} FCFA</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Opérateur</label>
+                            <select name="operateur" class="form-select" required>
+                                <option value="mtn">MTN Mobile Money</option>
+                                <option value="orange">Orange Money</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Numéro de téléphone</label>
+                            <input type="tel" name="telephone" class="form-control" placeholder="6X XX XX XX XX" required>
+                            <small class="text-muted">Le numéro utilisé pour le paiement.</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-check"></i> Valider le paiement
+                        </button>
+                    </form>
+                    
+                    <div class="mt-3 text-center">
+                        <a href="{% url 'users:abonnements' %}" class="btn btn-secondary">Retour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block title %}Paiement Mobile Money{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📱 Paiement Mobile Money</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h5>{{ abonnement.nom }}</h5>
+                        <p class="display-6">{{ abonnement.prix }} FCFA</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Opérateur</label>
+                            <select name="operateur" class="form-select" required>
+                                <option value="mtn">MTN Mobile Money</option>
+                                <option value="orange">Orange Money</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Numéro de téléphone</label>
+                            <input type="tel" name="telephone" class="form-control" placeholder="6X XX XX XX XX" required>
+                            <small class="text-muted">Le numéro utilisé pour le paiement.</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-check"></i> Valider le paiement
+                        </button>
+                    </form>
+                    
+                    <div class="mt-3 text-center">
+                        <a href="{% url 'users:abonnements' %}" class="btn btn-secondary">Retour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

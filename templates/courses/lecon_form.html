@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajouter une leçon{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>📖 Ajouter une leçon à "{{ cours.titre }}"</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Titre *</label>
+                            <input type="text" name="titre" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Type *</label>
+                            <select name="type" class="form-select" required>
+                                <option value="texte">Texte</option>
+                                <option value="video">Vidéo</option>
+                                <option value="pdf">PDF</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contenu *</label>
+                            <textarea name="contenu" class="form-control" rows="5" required></textarea>
+                            <small class="text-muted">Pour les vidéos, mettez le lien YouTube. Pour les PDF, mettez le lien du fichier.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ordre</label>
+                            <input type="number" name="ordre" class="form-control" value="{{ lecons.count|add:1 }}">
+                            <small class="text-muted">Position de la leçon dans le cours</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Ajouter la leçon
+                        </button>
+                        <a href="{% url 'courses:course_detail' cours.slug %}" class="btn btn-secondary">Annuler</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

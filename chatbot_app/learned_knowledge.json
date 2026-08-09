@@ -1,0 +1,20 @@
+{
+  "-6565492": {
+    "question": "la capital du Cameroun",
+    "answer": "Yaoundé",
+    "learned_at": "2026-08-07T12:51:39.514793",
+    "score": 1
+  },
+  "53513384": {
+    "question": "Quelles bases de données connais-tu ?\"",
+    "answer": "\"Je connais les bases de données relationnelles comme MySQL, PostgreSQL, SQLite, et les bases NoSQL comme MongoDB, Redis, et Neo4j. Que veux-tu savoir ?\"",
+    "learned_at": "2026-08-09T04:31:16.415459",
+    "score": 1
+  },
+  "-5037071": {
+    "question": "\"Quelles bases de données connais-tu ?\"",
+    "answer": "Je connais les bases relationnelles comme MySQL, PostgreSQL, SQLite, et les bases NoSQL comme MongoDB, Redis, Neo4j, et Cassandra. Que veux-tu savoir exactement ?\"",
+    "learned_at": "2026-08-09T04:32:53.495052",
+    "score": 1
+  }
+}

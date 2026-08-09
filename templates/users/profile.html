@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-education">
+                <div class="card-header-education">
+                    <i class="fas fa-user-circle"></i> Mon profil
+                </div>
+                <div class="card-body-education">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Nom d'utilisateur :</strong> {{ user.username }}</p>
+                            <p><strong>Prénom :</strong> {{ user.first_name|default:"Non renseigné" }}</p>
+                            <p><strong>Nom :</strong> {{ user.last_name|default:"Non renseigné" }}</p>
+                            <p><strong>Email :</strong> {{ user.email }}</p>
+                            <p><strong>Téléphone :</strong> {{ user.profile.phone|default:"Non renseigné" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Matricule :</strong> {{ user.profile.matricule|default:"Non renseigné" }}</p>
+                            <p><strong>Niveau d'étude :</strong> {{ user.profile.niveau_etude|default:"Non renseigné" }}</p>
+                            <p><strong>Rôle :</strong>
+                                {% if user.profile.role == 'enseignant' %}
+                                    <span class="badge badge-role enseignant">👨‍🏫 Enseignant</span>
+                                {% elif user.profile.role == 'etudiant' %}
+                                    <span class="badge badge-role etudiant">👨‍🎓 Étudiant</span>
+                                {% elif user.is_superuser %}
+                                    <span class="badge badge-role admin">👑 Administrateur</span>
+                                {% endif %}
+                            </p>
+                            <p><strong>Points :</strong> ⭐ {{ user.profile.points|default:"0" }}</p>
+                            <p><strong>Badges :</strong> {{ user.profile.badges|default:"Aucun badge" }}</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'core:dashboard' %}" class="btn btn-secondary-education">
+                            <i class="fas fa-arrow-left"></i> Retour
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes statistiques{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">📊 Mes statistiques</h1>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'courses:export_data' 'pdf' 'quiz' %}" class="btn btn-danger">
+        <i class="fas fa-file-pdf"></i> Exporter les quiz en PDF
+    </a>
+    <a href="{% url 'courses:export_data' 'excel' 'quiz' %}" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Exporter les quiz en Excel
+    </a>
+    <a href="{% url 'courses:export_data' 'pdf' 'etudiants' %}" class="btn btn-danger">
+        <i class="fas fa-file-pdf"></i> Exporter les étudiants en PDF
+    </a>
+    <a href="{% url 'courses:export_data' 'excel' 'etudiants' %}" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Exporter les étudiants en Excel
+    </a>
+</div>
+
+    <!-- Cartes récapitulatives -->
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">{{ nb_cours }}</h5>
+                    <p class="card-text">📚 Cours créés</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">{{ total_etudiants }}</h5>
+                    <p class="card-text">👨‍🎓 Étudiants inscrits</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">{{ total_quiz_tentes }}</h5>
+                    <p class="card-text">📝 Quiz passés</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">{{ taux_reussite }}%</h5>
+                    <p class="card-text">🎯 Taux de réussite</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Détail par cours -->
+    <h4 class="mt-4">📖 Détail par cours</h4>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Cours</th>
+                    <th>Étudiants</th>
+                    <th>Quiz</th>
+                    <th>Tentatives</th>
+                    <th>Réussites</th>
+                    <th>Taux de réussite</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in stats_cours %}
+                    <tr>
+                        <td><a href="{% url 'courses:course_detail' stat.cours.slug %}">{{ stat.cours.titre }}</a></td>
+                        <td>{{ stat.nb_etudiants }}</td>
+                        <td>{{ stat.nb_quiz }}</td>
+                        <td>{{ stat.nb_tentatives }}</td>
+                        <td>{{ stat.nb_reussis }}</td>
+                        <td>
+                            <div class="progress">
+                                <div class="progress-bar {% if stat.taux_reussite >= 70 %}bg-success{% elif stat.taux_reussite >= 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                     style="width: {{ stat.taux_reussite }}%">
+                                    {{ stat.taux_reussite }}%
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucun cours créé.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}
