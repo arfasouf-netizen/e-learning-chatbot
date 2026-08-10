@@ -2,8 +2,16 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>{% block title %}E-Learning - Plateforme éducative{% endblock %}</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="E-Learning">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4F46E5">
     
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -29,11 +37,8 @@
             --white: #FFFFFF;
             --gradient-primary: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
             --gradient-secondary: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
-            --gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #4F46E5 50%, #7C3AED 100%);
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
             --radius: 16px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -52,14 +57,15 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* ========== NAVBAR MODERNE ========== */
+        /* ========== NAVBAR MOBILE-FIRST ========== */
         .navbar-education {
-            background: rgba(255, 255, 255, 0.95) !important;
+            background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(20px);
             box-shadow: var(--shadow);
-            padding: 10px 0;
+            padding: 8px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -68,12 +74,12 @@
 
         .navbar-brand-education {
             font-weight: 900;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             color: var(--primary) !important;
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             letter-spacing: -0.5px;
         }
 
@@ -81,7 +87,7 @@
             background: var(--gradient-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
         }
 
         .navbar-brand-education span {
@@ -95,25 +101,24 @@
         .nav-link-education {
             color: var(--gray) !important;
             font-weight: 500;
-            padding: 8px 14px !important;
+            padding: 10px 16px !important;
             border-radius: var(--radius-sm);
             transition: var(--transition);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .nav-link-education i {
-            font-size: 1rem;
-            width: 18px;
+            font-size: 1.1rem;
+            width: 24px;
             text-align: center;
         }
 
         .nav-link-education:hover {
             color: var(--primary) !important;
             background: rgba(79, 70, 229, 0.08);
-            transform: translateY(-2px);
         }
 
         .nav-link-education.active {
@@ -122,59 +127,53 @@
             font-weight: 600;
         }
 
-        /* ===== DROPDOWN MODERNE ===== */
+        /* ===== DROPDOWN MOBILE-FRIENDLY ===== */
         .dropdown-menu-education {
             border: none;
             border-radius: var(--radius-sm);
             box-shadow: var(--shadow-lg);
             padding: 8px 0;
-            min-width: 220px;
-            margin-top: 8px;
+            min-width: 200px;
+            margin-top: 4px;
             border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.98);
             backdrop-filter: blur(10px);
-            background: rgba(255,255,255,0.95);
         }
 
         .dropdown-menu-education .dropdown-item {
-            padding: 10px 20px;
-            font-size: 0.9rem;
+            padding: 12px 20px;
+            font-size: 0.95rem;
             font-weight: 500;
             color: var(--dark);
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             border-radius: 4px;
             margin: 2px 8px;
         }
 
         .dropdown-menu-education .dropdown-item i {
-            width: 20px;
+            width: 22px;
             color: var(--gray);
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
 
         .dropdown-menu-education .dropdown-item:hover {
             background: rgba(79, 70, 229, 0.08);
             color: var(--primary);
-            transform: translateX(4px);
         }
 
         .dropdown-menu-education .dropdown-item:hover i {
             color: var(--primary);
         }
 
-        .dropdown-menu-education .dropdown-divider {
-            margin: 6px 0;
-            border-color: #E5E7EB;
-        }
-
         /* ===== BADGE RÔLE ===== */
         .badge-role {
-            padding: 3px 10px;
+            padding: 3px 8px;
             border-radius: 50px;
             font-weight: 600;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
@@ -197,20 +196,20 @@
         /* ===== BOUTON CHATBOT FLOTTANT ===== */
         .chatbot-float {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 20px;
+            right: 20px;
             z-index: 999;
         }
 
         .chatbot-float .btn-chatbot {
-            width: 62px;
-            height: 62px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: var(--gradient-primary);
             border: none;
             color: white;
-            font-size: 26px;
-            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.4);
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
             transition: var(--transition);
             display: flex;
             align-items: center;
@@ -220,27 +219,27 @@
         }
 
         .chatbot-float .btn-chatbot:hover {
-            transform: scale(1.1) rotate(-8deg);
-            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(79, 70, 229, 0.5);
         }
 
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
             100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
         }
 
-        /* ===== FOOTER MODERNE ===== */
+        /* ===== FOOTER MOBILE ===== */
         .footer-education {
             background: var(--dark);
             color: rgba(255, 255, 255, 0.7);
-            padding: 40px 0 30px;
+            padding: 30px 0 20px;
             margin-top: auto;
-            border-top: 4px solid var(--primary);
+            border-top: 3px solid var(--primary);
         }
 
         .footer-education .footer-brand {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: white;
         }
@@ -251,62 +250,371 @@
 
         .footer-education .social-links {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
-            margin-top: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
         }
 
         .footer-education .social-links a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: rgba(255,255,255,0.06);
             color: rgba(255,255,255,0.6);
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             transition: var(--transition);
             text-decoration: none;
         }
 
         .footer-education .social-links a:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             color: white;
         }
 
-        .footer-education .social-links a.facebook:hover { background: #1877F2; box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4); }
-        .footer-education .social-links a.twitter:hover { background: #1DA1F2; box-shadow: 0 8px 25px rgba(29, 161, 242, 0.4); }
-        .footer-education .social-links a.instagram:hover { background: linear-gradient(135deg, #E4405F, #F58529); box-shadow: 0 8px 25px rgba(228, 64, 95, 0.4); }
-        .footer-education .social-links a.linkedin:hover { background: #0A66C2; box-shadow: 0 8px 25px rgba(10, 102, 194, 0.4); }
-        .footer-education .social-links a.youtube:hover { background: #FF0000; box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4); }
+        .footer-education .social-links a.facebook:hover { background: #1877F2; }
+        .footer-education .social-links a.twitter:hover { background: #1DA1F2; }
+        .footer-education .social-links a.instagram:hover { background: linear-gradient(135deg, #E4405F, #F58529); }
+        .footer-education .social-links a.linkedin:hover { background: #0A66C2; }
+        .footer-education .social-links a.youtube:hover { background: #FF0000; }
         .footer-education .social-links a.tiktok:hover { background: linear-gradient(135deg, #010101, #00F2EA, #FF0050); }
-        .footer-education .social-links a.whatsapp:hover { background: #25D366; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+        .footer-education .social-links a.whatsapp:hover { background: #25D366; }
 
-        /* ===== RESPONSIVE ===== */
+        /* ===== RESPONSIVE : MOBILE ===== */
         @media (max-width: 768px) {
             .navbar-brand-education {
-                font-size: 1.2rem;
+                font-size: 1.1rem;
+            }
+            .navbar-brand-education i {
+                font-size: 1.3rem;
             }
             .nav-link-education {
-                font-size: 0.85rem;
-                padding: 6px 12px !important;
+                font-size: 0.9rem;
+                padding: 10px 14px !important;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .nav-link-education i {
+                width: 22px;
+                font-size: 1rem;
             }
             .dropdown-menu-education {
                 border: none;
                 box-shadow: none;
                 background: transparent;
-                padding-left: 20px;
+                padding-left: 16px;
             }
             .dropdown-menu-education .dropdown-item {
-                padding: 6px 12px;
-                font-size: 0.85rem;
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .dropdown-menu-education .dropdown-item i {
+                width: 20px;
+                font-size: 0.9rem;
             }
             .chatbot-float .btn-chatbot {
-                width: 54px;
-                height: 54px;
-                font-size: 22px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
             }
+            .footer-education .social-links a {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+            .footer-education .footer-brand {
+                font-size: 1rem;
+            }
+            /* Toucher plus grand pour mobile */
+            .btn, .nav-link, .dropdown-item, .btn-chatbot {
+                min-height: 44px;
+            }
+            .form-control {
+                font-size: 16px !important; /* Empêche le zoom sur iOS */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand-education {
+                font-size: 1rem;
+            }
+            .nav-link-education {
+                font-size: 0.85rem;
+                padding: 8px 12px !important;
+            }
+            .container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            .card {
+                border-radius: 12px;
+            }
+            .card-header {
+                padding: 14px 16px;
+            }
+            .card-body {
+                padding: 16px;
+            }
+        }
+
+        /* ===== ANIMATIONS POUR MOBILE ===== */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.4s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.4s ease forwards;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== CARTES ADAPTÉES ===== */
+        .card-education {
+            background: white;
+            border: none;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card-education:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header-education {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 14px 18px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .card-body-education {
+            padding: 18px;
+        }
+
+        /* ===== BOUTONS ADAPTÉS ===== */
+        .btn-primary-education {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary-education:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+            color: white;
+        }
+
+        .btn-secondary-education {
+            background: var(--gradient-secondary);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary-education:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        .btn-outline-education {
+            background: transparent;
+            border: 2px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline-education:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATISTIQUES MOBILE ===== */
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 3px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .stat-card .stat-icon {
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        /* ===== HERO MOBILE ===== */
+        .hero-education {
+            background: var(--gradient-primary);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .hero-education h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-education p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-education .hero-icon {
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 576px) {
+            .hero-education h1 {
+                font-size: 1.5rem;
+            }
+            .hero-education p {
+                font-size: 0.85rem;
+            }
+            .hero-education .hero-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ===== FORMULAIRES MOBILE ===== */
+        .auth-card {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.15);
+            padding: 24px 20px;
+            max-width: 400px;
+            width: 100%;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.3);
+            margin: 0 auto;
+        }
+
+        .auth-card .auth-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .auth-card .form-floating .form-control {
+            border-radius: 12px;
+            padding: 12px 14px;
+            height: 48px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 20px 16px;
+                border-radius: 12px;
+            }
+            .auth-card .auth-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ===== MESSAGES ===== */
+        .alert {
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== TOUJOURS VISIBLE SUR MOBILE ===== */
+        .navbar-toggler {
+            border: none;
+            padding: 6px 10px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(79, 70, 229, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
     </style>
 
@@ -321,13 +629,13 @@
                 <i class="fas fa-graduation-cap"></i>
                 <span>E-<span class="edu">Learning</span></span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
 
-                    <!-- ACCUEIL -->
+                    <!-- ===== ACCUEIL ===== -->
                     <li class="nav-item">
                         <a class="nav-link nav-link-education {% if request.path == '/' %}active{% endif %}" href="{% url 'core:index' %}">
                             <i class="fas fa-home"></i> Accueil
@@ -336,25 +644,25 @@
 
                     {% if user.is_authenticated %}
 
-                        <!-- APPRENDRE -->
+                        <!-- ===== APPRENDRE ===== -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="apprendreDropdown" role="button" data-bs-toggle="dropdown">
+                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="apprendreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-user-graduate"></i> Apprendre
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-education">
+                            <ul class="dropdown-menu dropdown-menu-education" aria-labelledby="apprendreDropdown">
                                 <li><a class="dropdown-item" href="{% url 'courses:course_list' %}"><i class="fas fa-book-open"></i> Cours</a></li>
                                 <li><a class="dropdown-item" href="{% url 'chatbot:chat' %}"><i class="fas fa-robot"></i> Chatbot</a></li>
                                 <li><a class="dropdown-item" href="{% url 'courses:forum_home' %}"><i class="fas fa-comments"></i> Forum</a></li>
                             </ul>
                         </li>
 
-                        <!-- ENSEIGNER -->
+                        <!-- ===== ENSEIGNER ===== -->
                         {% if user.profile.role == 'enseignant' or user.is_superuser %}
                         <li class="nav-item dropdown">
-                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="enseignerDropdown" role="button" data-bs-toggle="dropdown">
+                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="enseignerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-chalkboard-teacher"></i> Enseigner
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-education">
+                            <ul class="dropdown-menu dropdown-menu-education" aria-labelledby="enseignerDropdown">
                                 <li><a class="dropdown-item" href="{% url 'courses:my_courses' %}"><i class="fas fa-file-alt"></i> Mes cours</a></li>
                                 <li><a class="dropdown-item" href="{% url 'courses:course_create' %}"><i class="fas fa-plus-circle"></i> Créer un cours</a></li>
                                 <li><a class="dropdown-item" href="{% url 'courses:quiz_create' %}"><i class="fas fa-question-circle"></i> Créer un quiz</a></li>
@@ -364,13 +672,13 @@
                         </li>
                         {% endif %}
 
-                        <!-- ADMIN -->
+                        <!-- ===== ADMIN ===== -->
                         {% if user.is_superuser %}
                         <li class="nav-item dropdown">
-                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-crown"></i> Admin
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-education">
+                            <ul class="dropdown-menu dropdown-menu-education" aria-labelledby="adminDropdown">
                                 <li><a class="dropdown-item" href="{% url 'courses:admin_dashboard' %}"><i class="fas fa-chart-bar"></i> Tableau de bord</a></li>
                                 <li><a class="dropdown-item" href="{% url 'chatbot:teach_bot' %}"><i class="fas fa-brain"></i> Enseigner au chatbot</a></li>
                                 <li><hr class="dropdown-divider"></li>
@@ -379,23 +687,23 @@
                         </li>
                         {% endif %}
 
-                        <!-- ABONNEMENTS -->
+                        <!-- ===== ABONNEMENTS ===== -->
                         <li class="nav-item">
                             <a class="nav-link nav-link-education {% if 'abonnements' in request.path %}active{% endif %}" href="{% url 'users:abonnements' %}">
                                 <i class="fas fa-crown"></i> Abonnements
                             </a>
                         </li>
 
-                        <!-- UTILISATEUR -->
+                        <!-- ===== UTILISATEUR ===== -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <a class="nav-link nav-link-education dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-user-circle"></i>
                                 {{ user.username }}
                                 <span class="badge-role {% if user.is_superuser %}admin{% elif user.profile.role == 'enseignant' %}enseignant{% else %}etudiant{% endif %} ms-1">
                                     {% if user.is_superuser %}Admin{% elif user.profile.role == 'enseignant' %}Enseignant{% else %}Étudiant{% endif %}
                                 </span>
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-education">
+                            <ul class="dropdown-menu dropdown-menu-education" aria-labelledby="userDropdown">
                                 <li><a class="dropdown-item" href="{% url 'users:profile' %}"><i class="fas fa-id-card"></i> Mon profil</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item text-danger" href="{% url 'core:logout' %}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
@@ -403,7 +711,7 @@
                         </li>
 
                     {% else %}
-                        <!-- NON CONNECTÉ -->
+                        <!-- ===== NON CONNECTÉ ===== -->
                         <li class="nav-item">
                             <a class="nav-link nav-link-education" href="{% url 'core:login' %}">
                                 <i class="fas fa-sign-in-alt"></i> Connexion
@@ -422,7 +730,7 @@
     </nav>
 
     <!-- ========== MESSAGES ========== -->
-    <div class="container mt-3">
+    <div class="container mt-2 mt-md-3">
         {% if messages %}
             {% for message in messages %}
                 <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
@@ -476,6 +784,22 @@
     {% endif %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===== FERMER LE MENU APRÈS UN CLIC SUR MOBILE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link-education, .dropdown-item');
+            const navbarCollapse = document.getElementById('navbarNav');
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth < 992) {
+                        bsCollapse.hide();
+                    }
+                });
+            });
+        });
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

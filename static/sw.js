@@ -1,29 +1,27 @@
-// Service Worker pour E-Learning PWA
-
-const CACHE_NAME = 'elearning-v1';
+const CACHE_NAME = 'elearning-v2';
 const STATIC_URLS = [
   '/',
-  '/static/',
   '/static/manifest.json',
   '/static/sw.js',
+  '/static/css/style.css',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap'
 ];
 
-// Installation : mise en cache des ressources statiques
+// Installation
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('✅ Service Worker installé');
+        console.log('✅ Service Worker installé v2');
         return cache.addAll(STATIC_URLS);
       })
       .then(() => self.skipWaiting())
   );
 });
 
-// Activation : nettoyage des anciens caches
+// Activation
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -39,17 +37,24 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Récupération : stratégie "Cache First, Network Fallback"
+// Récupération : stratégie "Cache First, Network Fallback" avec revalidation
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
       .then(cachedResponse => {
         if (cachedResponse) {
+          // Revalider en arrière-plan
+          fetch(event.request)
+            .then(networkResponse => {
+              caches.open(CACHE_NAME).then(cache => {
+                cache.put(event.request, networkResponse);
+              });
+            })
+            .catch(() => {});
           return cachedResponse;
         }
         return fetch(event.request)
           .then(response => {
-            // Mettre en cache les nouvelles ressources dynamiques
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then(cache => {
               cache.put(event.request, responseClone);
@@ -57,7 +62,6 @@ self.addEventListener('fetch', event => {
             return response;
           })
           .catch(() => {
-            // Si hors ligne et pas de cache, afficher une page d'erreur
             return new Response('⚠️ Hors ligne. Veuillez vous reconnecter.', {
               status: 503,
               statusText: 'Service Unavailable'
@@ -67,13 +71,21 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Notifications push (à activer plus tard)
+// Notifications push
 self.addEventListener('push', event => {
   const data = event.data.json();
   self.registration.showNotification(data.title, {
     body: data.body,
     icon: '/static/icon-192.png',
     badge: '/static/icon-72.png',
-    vibrate: [200, 100, 200]
+    vibrate: [200, 100, 200],
+    data: { url: data.url || '/' }
   });
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(
+    clients.openWindow(event.notification.data.url || '/')
+  );
 });

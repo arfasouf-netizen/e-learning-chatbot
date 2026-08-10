@@ -239,3 +239,45 @@ def teach_bot(request):
     learned_data = get_all_learned()
     
     return render(request, 'chatbot/teach.html', {'learned_data': learned_data})
+    # ============================================================
+# GESTION DES FICHIERS (PDF, IMAGE, etc.)
+# ============================================================
+
+@login_required
+def upload_file(request):
+    """Gérer l'upload de fichiers (PDF, image)"""
+    if request.method == 'POST' and request.FILES.get('file'):
+        uploaded_file = request.FILES['file']
+        file_type = request.POST.get('type', 'file')
+        
+        # Vérifier le type de fichier
+        allowed_pdf = ['application/pdf']
+        allowed_images = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
+        
+        if file_type == 'pdf' and uploaded_file.content_type not in allowed_pdf:
+            return JsonResponse({'error': 'Format PDF uniquement'}, status=400)
+        
+        if file_type in ['image', 'camera'] and uploaded_file.content_type not in allowed_images:
+            return JsonResponse({'error': 'Format image uniquement'}, status=400)
+        
+        # Sauvegarder le fichier
+        import os
+        from django.conf import settings
+        
+        # Créer le dossier si inexistant
+        upload_dir = os.path.join(settings.MEDIA_ROOT, 'uploads')
+        os.makedirs(upload_dir, exist_ok=True)
+        
+        # Sauvegarder
+        file_path = os.path.join(upload_dir, uploaded_file.name)
+        with open(file_path, 'wb+') as destination:
+            for chunk in uploaded_file.chunks():
+                destination.write(chunk)
+        
+        return JsonResponse({
+            'success': True,
+            'message': f'Fichier {uploaded_file.name} téléchargé avec succès',
+            'file_url': f'/media/uploads/{uploaded_file.name}'
+        })
+    
+    return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
