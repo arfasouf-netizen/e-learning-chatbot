@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Conversation avec {{ other.username }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .chat-messages {
+        height: 400px;
+        overflow-y: auto;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 16px;
+    }
+    .message {
+        margin-bottom: 12px;
+        max-width: 80%;
+        padding: 10px 16px;
+        border-radius: 18px;
+        word-wrap: break-word;
+    }
+    .message.sent {
+        background: #4F46E5;
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 4px;
+    }
+    .message.received {
+        background: white;
+        color: #1F2937;
+        margin-right: auto;
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .message .time {
+        font-size: 0.65rem;
+        opacity: 0.6;
+        margin-top: 2px;
+        display: block;
+    }
+    .message.sent .time {
+        text-align: right;
+    }
+    .chat-input {
+        display: flex;
+        gap: 10px;
+        padding: 12px 0;
+    }
+    .chat-input input {
+        flex: 1;
+        padding: 12px 18px;
+        border: 2px solid #E5E7EB;
+        border-radius: 50px;
+        outline: none;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+    }
+    .chat-input input:focus {
+        border-color: #4F46E5;
+    }
+    .chat-input button {
+        padding: 12px 24px;
+        border-radius: 50px;
+        border: none;
+        background: #4F46E5;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .chat-input button:hover {
+        background: #3730A3;
+        transform: scale(1.02);
+    }
+    .online-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #10B981;
+        margin-right: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card-education">
+        <div class="card-header-education d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-user-circle me-2"></i>
+                <strong>{{ other.username }}</strong>
+                <span class="badge {% if other.profile.role == 'enseignant' %}bg-success{% else %}bg-info{% endif %} ms-2">
+                    {{ other.profile.get_role_display }}
+                </span>
+            </div>
+            <a href="{% url 'courses:chat_list' %}" class="btn btn-light btn-sm">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="chat-messages" id="chatMessages">
+                {% for msg in messages %}
+                    <div class="message {% if msg.sender == user %}sent{% else %}received{% endif %}">
+                        {{ msg.content }}
+                        <span class="time">{{ msg.created_at|date:"H:i" }}</span>
+                    </div>
+                {% empty %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-comment-dots fa-3x mb-2"></i>
+                        <p>Aucun message. Commencez la conversation !</p>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="messageInput" placeholder="Écrivez votre message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Envoyer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const messageInput = document.getElementById('messageInput');
+    let lastMessageId = 0;
+    let typingTimeout = null;
+    
+    // Envoyer un message
+    function sendMessage() {
+        const content = messageInput.value.trim();
+        if (!content) return;
+        
+        // Ajouter un message optimiste
+        addMessage(content, 'sent');
+        messageInput.value = '';
+        
+        // Envoyer au serveur
+        fetch('{% url "courses:chat_send" room.id %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({ content: content })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                lastMessageId = data.message.id;
+            }
+        })
+        .catch(error => console.error('Erreur:', error));
+    }
+    
+    // Ajouter un message à l'interface
+    function addMessage(content, sender, time = null) {
+        const div = document.createElement('div');
+        div.className = `message ${sender}`;
+        const timeStr = time || new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        div.innerHTML = `${content}<span class="time">${timeStr}</span>`;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    // Récupérer les nouveaux messages
+    function fetchNewMessages() {
+        fetch('{% url "courses:chat_messages_api" room.id %}?last_id=' + lastMessageId)
+        .then(response => response.json())
+        .then(data => {
+            data.messages.forEach(msg => {
+                if (!msg.is_current_user) {
+                    addMessage(msg.content, 'received', msg.created_at);
+                }
+                lastMessageId = Math.max(lastMessageId, msg.id);
+            });
+        })
+        .catch(error => console.error('Erreur:', error));
+    }
+    
+    // Auto-refresh toutes les 3 secondes
+    setInterval(fetchNewMessages, 3000);
+    
+    // Récupérer le token CSRF
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    // Faire défiler automatiquement
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+</script>
+{% endblock %}

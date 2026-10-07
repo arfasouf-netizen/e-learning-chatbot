@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription - E-Learning{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(79, 70, 229, 0.15);
+        padding: 35px 30px;
+        max-width: 520px;
+        width: 100%;
+        transition: all 0.3s;
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .auth-card:hover {
+        box-shadow: 0 25px 80px rgba(79, 70, 229, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .auth-card .auth-icon {
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 8px;
+    }
+
+    .auth-card .auth-title {
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: #1F2937;
+        margin-bottom: 4px;
+    }
+
+    .auth-card .auth-subtitle {
+        text-align: center;
+        color: #6B7280;
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+    }
+
+    /* ===== CHAMPS AMÉLIORÉS ===== */
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #374151;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .form-group .form-control,
+    .form-group select.form-control {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        border: 2px solid #E5E7EB;
+        border-radius: 12px;
+        transition: all 0.3s;
+        background: #F9FAFB;
+        color: #1F2937;
+        appearance: auto;
+        height: 50px;
+    }
+
+    .form-group .form-control:focus,
+    .form-group select.form-control:focus {
+        border-color: #4F46E5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        background: white;
+        outline: none;
+    }
+
+    .form-group .form-control.is-invalid {
+        border-color: #EF4444;
+    }
+
+    .form-group .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    .form-group .help-text {
+        font-size: 0.75rem;
+        color: #6B7280;
+        margin-top: 4px;
+        padding-left: 4px;
+    }
+
+    .form-group .error-text {
+        font-size: 0.8rem;
+        color: #EF4444;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* ===== BOUTON ===== */
+    .btn-register {
+        background: linear-gradient(135deg, #4F46E5, #7C3AED);
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: white;
+        transition: all 0.3s;
+        width: 100%;
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        margin-top: 8px;
+        cursor: pointer;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(79, 70, 229, 0.4);
+    }
+
+    .auth-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+        color: #6B7280;
+    }
+
+    .auth-link a {
+        color: #4F46E5;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .auth-link a:hover {
+        text-decoration: underline;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 24px 0;
+        color: #6B7280;
+        font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #E5E7EB;
+    }
+
+    .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: #EF4444;
+        font-size: 0.85rem;
+    }
+
+    .errorlist li {
+        padding: 4px 0;
+    }
+
+    @media (max-width: 480px) {
+        .auth-card {
+            padding: 20px 16px;
+        }
+        .auth-card .auth-title {
+            font-size: 1.3rem;
+        }
+        .form-group .form-control {
+            font-size: 0.9rem;
+            padding: 10px 14px;
+            height: 44px;
+        }
+        .btn-register {
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <div class="auth-card">
+
+        <!-- ===== ICÔNE ===== -->
+        <div class="auth-icon">
+            <i class="fas fa-user-plus" style="color: #4F46E5;"></i>
+        </div>
+
+        <!-- ===== TITRE ===== -->
+        <h2 class="auth-title">Créer un compte</h2>
+        <p class="auth-subtitle">Rejoignez notre communauté d'apprentissage</p>
+
+        <!-- ===== ERREURS GLOBALES ===== -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- ===== FORMULAIRE ===== -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Nom d'utilisateur -->
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    <i class="fas fa-user me-1" style="color: #4F46E5;"></i> Nom d'utilisateur
+                </label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.username.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Lettres, chiffres, @, ., +, -, _ uniquement.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    <i class="fas fa-envelope me-1" style="color: #4F46E5;"></i> Adresse email
+                </label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Prénom & Nom (2 colonnes) -->
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">
+                            <i class="fas fa-user me-1" style="color: #4F46E5;"></i> Prénom
+                        </label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.first_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">
+                            <i class="fas fa-user me-1" style="color: #4F46E5;"></i> Nom
+                        </label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.last_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matricule -->
+            <div class="form-group">
+                <label for="{{ form.matricule.id_for_label }}">
+                    <i class="fas fa-id-card me-1" style="color: #4F46E5;"></i> Matricule
+                </label>
+                {{ form.matricule }}
+                {% if form.matricule.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.matricule.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Exemple : MAT-2026-001 (unique)</div>
+            </div>
+
+            <!-- Téléphone -->
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">
+                    <i class="fas fa-phone me-1" style="color: #4F46E5;"></i> Téléphone
+                </label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.phone.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Ex: 6X XX XX XX XX</div>
+            </div>
+
+            <!-- Niveau d'étude -->
+            <div class="form-group">
+                <label for="{{ form.niveau_etude.id_for_label }}">
+                    <i class="fas fa-graduation-cap me-1" style="color: #4F46E5;"></i> Niveau d'étude
+                </label>
+                {{ form.niveau_etude }}
+                {% if form.niveau_etude.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.niveau_etude.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Rôle -->
+            <div class="form-group">
+                <label for="{{ form.role.id_for_label }}">
+                    <i class="fas fa-tag me-1" style="color: #4F46E5;"></i> Rôle
+                </label>
+                {{ form.role }}
+                {% if form.role.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.role.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Code enseignant -->
+            <div class="form-group">
+                <label for="{{ form.code_enseignant.id_for_label }}">
+                    <i class="fas fa-key me-1" style="color: #4F46E5;"></i> Code enseignant
+                </label>
+                {{ form.code_enseignant }}
+                {% if form.code_enseignant.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.code_enseignant.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Laissez vide si vous êtes étudiant.</div>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    <i class="fas fa-lock me-1" style="color: #4F46E5;"></i> Mot de passe
+                </label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.password.errors.0 }}</div>
+                {% endif %}
+                <div class="help-text">Au moins 8 caractères avec chiffres et lettres.</div>
+            </div>
+
+            <!-- Confirmation mot de passe -->
+            <div class="form-group">
+                <label for="{{ form.password_confirm.id_for_label }}">
+                    <i class="fas fa-check-circle me-1" style="color: #4F46E5;"></i> Confirmer le mot de passe
+                </label>
+                {{ form.password_confirm }}
+                {% if form.password_confirm.errors %}
+                    <div class="error-text"><i class="fas fa-exclamation-circle"></i> {{ form.password_confirm.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-register">
+                <i class="fas fa-user-plus me-2"></i> S'inscrire
+            </button>
+
+            <div class="divider">ou</div>
+
+            <div class="auth-link">
+                Déjà inscrit ? <a href="{% url 'core:login' %}">Connectez-vous</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+/* ================================================================
+   THEME.CSS – Palettes de couleurs pour E-Learning
+   ================================================================ */
+
+:root {
+    /* ---- THÈME PAR DÉFAUT : VIOLET ---- */
+    --primary: #4F46E5;
+    --primary-dark: #3730A3;
+    --primary-light: #818CF8;
+    --primary-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    --secondary: #F59E0B;
+    --secondary-dark: #D97706;
+    --secondary-light: #FCD34D;
+    --secondary-gradient: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+
+    /* ---- COULEURS COMMUNES ---- */
+    --success: #10B981;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+    --info: #3B82F6;
+    --bg-body: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --bg-dark: #111827;
+    --text-dark: #1F2937;
+    --text-gray: #6B7280;
+    --text-light: #9CA3AF;
+    --text-white: #FFFFFF;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --radius: 16px;
+    --radius-sm: 8px;
+}
+
+/* ================================================================
+   CLASSES UTILITAIRES
+   ================================================================ */
+
+/* BOUTONS */
+.btn-primary-education {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+.btn-primary-education:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    color: white;
+}
+
+.btn-secondary-education {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+.btn-secondary-education:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    color: white;
+}
+
+.btn-outline-education {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-outline-education:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* CARTES */
+.card-education {
+    background: var(--bg-card);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+.card-education:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* BADGES */
+.badge-primary { background: var(--primary); color: white; }
+.badge-secondary { background: var(--secondary); color: white; }
+.badge-success { background: var(--success); color: white; }
+.badge-danger { background: var(--danger); color: white; }
+
+/* LIENS */
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+
+/* NAVBAR ACTIVE */
+.nav-link-education.active {
+    color: var(--primary) !important;
+    background: rgba(79, 70, 229, 0.12);
+}
+
+/* HERO */
+.hero-education {
+    background: var(--primary-gradient);
+    color: white;
+}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Page non trouvée - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="display-1">404</h1>
+    <h2>Page non trouvée</h2>
+    <p class="text-muted">Le cours que vous recherchez n'existe pas ou a été supprimé.</p>
+    <a href="{% url 'courses:course_list' %}" class="btn btn-primary-education">
+        <i class="fas fa-arrow-left"></i> Retour aux cours
+    </a>
+</div>
+{% endblock %}

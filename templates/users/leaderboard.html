@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Classement - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">🏆 Classement des apprenants</h1>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Utilisateur</th>
+                    <th>Niveau</th>
+                    <th>Points XP</th>
+                    <th>Badges</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in leaderboard %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <strong>{{ entry.user.username }}</strong>
+                            {% if entry.user == request.user %}
+                                <span class="badge bg-primary">Vous</span>
+                            {% endif %}
+                        </td>
+                        <td>Niveau {{ entry.niveau }}</td>
+                        <td>{{ entry.points }} XP</td>
+                        <td>{{ entry.badges }} 🏅</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">Aucun apprenant pour l'instant.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-3">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-secondary-education">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

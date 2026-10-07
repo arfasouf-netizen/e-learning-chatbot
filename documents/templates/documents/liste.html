@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1><i class="fas fa-file-alt"></i> Documents importés</h1>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'documents:importer' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Importer
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== BARRE DE RECHERCHE ===== -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form method="get" action="{% url 'documents:liste' %}" class="d-flex gap-2">
+                <input type="text" name="q" class="form-control" placeholder="Rechercher dans les documents..." value="{{ query }}">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                {% if query %}
+                    <a href="{% url 'documents:liste' %}" class="btn btn-outline-secondary">Effacer</a>
+                {% endif %}
+            </form>
+        </div>
+        <div class="col-md-4">
+            <form method="get" action="{% url 'documents:liste' %}" class="d-flex gap-2">
+                <select name="type" class="form-select" onchange="this.form.submit()">
+                    <option value="">Tous les types</option>
+                    {% for type in types_disponibles %}
+                        <option value="{{ type }}" {% if type_filtre == type %}selected{% endif %}>
+                            {{ type|upper }}
+                        </option>
+                    {% endfor %}
+                </select>
+                {% if type_filtre %}
+                    <a href="{% url 'documents:liste' %}" class="btn btn-outline-secondary">✕</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== RÉSULTATS ===== -->
+    {% if query %}
+        <div class="alert alert-info">
+            <i class="fas fa-search"></i> Résultats pour <strong>"{{ query }}"</strong>
+            <span class="badge bg-primary ms-2">{{ documents|length }} document(s)</span>
+        </div>
+    {% endif %}
+
+    <div class="row">
+        {% for doc in documents %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ doc.titre }}</h5>
+                        <p class="card-text small text-muted">
+                            <i class="fas fa-file-{{ doc.type }}"></i> {{ doc.get_type_display }}
+                            {% if doc.cours %} - {{ doc.cours.titre }}{% endif %}
+                        </p>
+                        <p class="card-text small">{{ doc.description|truncatewords:15 }}</p>
+
+                        <!-- Extrait du contenu avec mise en surbrillance -->
+                        {% if query and doc.contenu_extrait %}
+                            <div class="card-text small bg-light p-2 rounded" style="max-height: 100px; overflow-y: auto;">
+                                {% with contenu=doc.contenu_extrait|slice:":500" %}
+                                    {{ contenu|linebreaksbr }}
+                                {% endwith %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                        <a href="{% url 'documents:detail' doc.id %}" class="btn btn-sm btn-outline-primary">Voir</a>
+                        <span class="text-muted small">{{ doc.date_import|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning">
+                    {% if query %}
+                        Aucun document ne correspond à <strong>"{{ query }}"</strong>.
+                        <a href="{% url 'documents:liste' %}">Effacer la recherche</a>
+                    {% else %}
+                        Aucun document importé. <a href="{% url 'documents:importer' %}">Importez-en un !</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

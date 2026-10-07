@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ topic.titre }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">{{ topic.titre }}</h3>
+            <small class="text-muted">
+                Par {{ topic.auteur.username }} - {{ topic.created_at|date:"d/m/Y H:i" }}
+            </small>
+        </div>
+        <div class="card-body">
+            <p class="lead">{{ topic.contenu|linebreaks }}</p>
+        </div>
+    </div>
+
+    <h5>💬 Réponses ({{ topic.comments.count }})</h5>
+
+    <div class="list-group mb-4">
+        {% for comment in topic.comments.all %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ comment.auteur.username }}</strong>
+                    <small class="text-muted">{{ comment.created_at|date:"d/m/Y H:i" }}</small>
+                </div>
+                <p class="mb-0 mt-2">{{ comment.contenu|linebreaks }}</p>
+            </div>
+        {% empty %}
+            <p class="text-muted">Aucune réponse pour l'instant. Soyez le premier à répondre !</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>✏️ Répondre</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <textarea name="contenu" class="form-control" rows="4" required placeholder="Écrivez votre réponse..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Répondre
+                </button>
+                <a href="{% url 'courses:forum_list' topic.cours.id %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

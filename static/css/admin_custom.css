@@ -1,0 +1,155 @@
+/* static/css/admin_custom.css */
+
+/* ===== LARGEUR ULTRA-COMPACTE ===== */
+#container {
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 0 6px !important;
+}
+
+/* ===== BARRE LATÉRALE MASQUÉE ===== */
+#sidebar {
+    display: none !important;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+#content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 6px !important;
+}
+
+/* ===== HEADER ===== */
+#header {
+    background: #4F46E5 !important;
+    color: white !important;
+    padding: 4px 12px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-radius: 4px 4px 0 0 !important;
+}
+
+#header #branding h1 {
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+}
+
+#header a {
+    color: white !important;
+}
+
+/* ===== BREADCRUMBS ===== */
+.breadcrumbs {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 3px 10px !important;
+    font-size: 0.7rem !important;
+    border-radius: 0 !important;
+}
+
+/* ===== MODULES ===== */
+.module {
+    border-radius: 6px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+    border: none !important;
+    margin-bottom: 8px !important;
+}
+
+.module h2 {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+    color: white !important;
+    padding: 6px 12px !important;
+    border-radius: 6px 6px 0 0 !important;
+    font-size: 0.75rem !important;
+}
+
+/* ===== TABLEAUX ===== */
+#content-main table {
+    width: 100% !important;
+    font-size: 0.7rem !important;
+}
+
+#content-main table th,
+#content-main table td {
+    padding: 3px 6px !important;
+}
+
+/* ===== BOUTONS ===== */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: #4F46E5 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 3px 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.7rem !important;
+}
+
+.button:hover,
+input[type="submit"]:hover {
+    background: #3730A3 !important;
+}
+
+/* ===== FORMULAIRES ===== */
+.form-row {
+    padding: 4px 8px !important;
+}
+
+.aligned label {
+    width: 100px !important;
+    font-size: 0.7rem !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    #container {
+        max-width: 100% !important;
+        padding: 0 4px !important;
+    }
+
+    #content {
+        padding: 4px !important;
+    }
+
+    #header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 3px !important;
+        padding: 6px 10px !important;
+    }
+
+    .breadcrumbs {
+        font-size: 0.6rem !important;
+        padding: 2px 6px !important;
+        overflow-x: auto !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #header #branding h1 {
+        font-size: 0.75rem !important;
+    }
+
+    .module h2 {
+        font-size: 0.65rem !important;
+        padding: 4px 8px !important;
+    }
+
+    #content-main table {
+        font-size: 0.6rem !important;
+    }
+
+    #content-main table th,
+    #content-main table td {
+        padding: 2px 4px !important;
+    }
+
+    .aligned label {
+        width: 60px !important;
+        font-size: 0.6rem !important;
+    }
+}

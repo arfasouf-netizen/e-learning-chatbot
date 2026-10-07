@@ -1,0 +1,914 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil - E-Learning{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-education {
+        background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+        background-size: 300% 300%;
+        animation: gradientMove 6s ease infinite;
+        border-radius: var(--radius);
+        padding: 70px 50px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 60px rgba(79, 70, 229, 0.3);
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .hero-education::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        animation: floatBubble 8s ease-in-out infinite;
+    }
+
+    .hero-education::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+        animation: floatBubble 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatBubble {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-30px, -20px) scale(1.1); }
+    }
+
+    .hero-education h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 1s ease;
+    }
+
+    .hero-education h1 .highlight {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 4px 18px;
+        border-radius: 50px;
+        display: inline-block;
+        backdrop-filter: blur(10px);
+        animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        50% { box-shadow: 0 0 40px rgba(255,255,255,0.25); }
+    }
+
+    .hero-education p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 500px;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 1.2s ease;
+        line-height: 1.8;
+    }
+
+    .hero-education .btn-hero {
+        background: white;
+        color: var(--primary);
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: var(--transition);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 1;
+        text-decoration: none;
+        display: inline-block;
+        animation: fadeInUp 1.4s ease;
+    }
+
+    .hero-education .btn-hero:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-education .btn-hero-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255,255,255,0.4);
+        padding: 12px 36px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+        position: relative;
+        z-index: 1;
+        text-decoration: none;
+        display: inline-block;
+        animation: fadeInUp 1.6s ease;
+    }
+
+    .hero-education .btn-hero-outline:hover {
+        background: rgba(255,255,255,0.15);
+        border-color: white;
+        transform: translateY(-3px);
+    }
+
+    .hero-education .hero-icon {
+        font-size: 6rem;
+        position: relative;
+        z-index: 1;
+        animation: floatIcon 3s ease-in-out infinite;
+        text-align: center;
+    }
+
+    @keyframes floatIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== FEATURES ========== */
+    .feature-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+        border: 1px solid rgba(0,0,0,0.04);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transition: var(--transition);
+    }
+
+    .feature-card:hover::after {
+        transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .feature-card .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 16px;
+        display: inline-block;
+        background: rgba(79,70,229,0.08);
+        padding: 16px;
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        line-height: 48px;
+        transition: var(--transition);
+    }
+
+    .feature-card:hover .feature-icon {
+        background: var(--gradient-primary);
+        color: white;
+        transform: scale(1.05) rotate(-5deg);
+    }
+
+    .feature-card .feature-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+    }
+
+    .feature-card .feature-desc {
+        font-size: 0.95rem;
+        color: var(--gray);
+        margin-bottom: 0;
+    }
+
+    /* ===== CARROUSEL PUBLICITAIRE ===== */
+    .pub-slide {
+        padding: 40px 30px;
+        border-radius: 20px;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #333;
+    }
+    .pub-slide h3 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    .pub-slide .btn-pub {
+        background: #764ba2;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 30px;
+        margin-top: 10px;
+        transition: background 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .pub-slide .btn-pub:hover {
+        background: #5a3a7a;
+        color: white;
+    }
+
+    /* ===== CARTES OFFRES ===== */
+    .offre-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 24px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+        border: 2px solid transparent;
+    }
+    .offre-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+    .offre-card.popular {
+        border-color: var(--secondary);
+        position: relative;
+    }
+    .offre-card.popular::before {
+        content: '⭐ Populaire';
+        position: absolute;
+        top: -12px;
+        right: 20px;
+        background: var(--secondary);
+        color: white;
+        padding: 4px 16px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .offre-card .offre-prix {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
+    .offre-card .offre-prix small {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--gray);
+    }
+    .offre-card .offre-features {
+        list-style: none;
+        padding: 0;
+        text-align: left;
+        margin: 16px 0;
+    }
+    .offre-card .offre-features li {
+        padding: 6px 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+    .offre-card .offre-features li:last-child {
+        border-bottom: none;
+    }
+    .offre-card .offre-features li i {
+        color: var(--success);
+        margin-right: 8px;
+    }
+
+    /* ===== TÉMOIGNAGES ===== */
+    .testimonial-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+        text-align: center;
+    }
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    .testimonial-card .avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 auto 12px;
+    }
+    .testimonial-card .testimonial-text {
+        font-style: italic;
+        color: var(--gray);
+    }
+    .testimonial-card .testimonial-author {
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    /* ===== STATISTIQUES ===== */
+    .stat-box {
+        background: white;
+        border-radius: var(--radius);
+        padding: 24px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    .stat-box .stat-number {
+        font-size: 2.8rem;
+        font-weight: 900;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .stat-box .stat-label {
+        font-size: 0.95rem;
+        color: var(--gray);
+        margin-top: 4px;
+    }
+
+    /* ===== BANNIÈRE FIXE ===== */
+    .banner-fixe {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: var(--radius);
+        padding: 30px 40px;
+        color: white;
+        text-align: center;
+        margin: 30px 0;
+    }
+    .banner-fixe h3 {
+        font-weight: 800;
+        font-size: 1.8rem;
+    }
+    .banner-fixe .btn-banner {
+        background: white;
+        color: #f5576c;
+        border-radius: 50px;
+        padding: 10px 30px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: var(--transition);
+    }
+    .banner-fixe .btn-banner:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ===== COURS ===== */
+    .course-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+    }
+
+    .course-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .course-card .course-body {
+        padding: 20px;
+    }
+
+    .course-card .course-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+    }
+
+    .course-card .course-meta {
+        font-size: 0.85rem;
+        color: var(--gray);
+    }
+
+    .course-card .course-footer {
+        padding: 12px 20px;
+        border-top: 1px solid #F3F4F6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+        background: var(--gradient-primary);
+        border-radius: var(--radius);
+        padding: 50px 40px;
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: 30px;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 50%;
+    }
+
+    .cta-section h3 {
+        font-weight: 800;
+        font-size: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-section p {
+        opacity: 0.85;
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-section .btn-cta {
+        background: white;
+        color: var(--primary);
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: var(--transition);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .cta-section .btn-cta:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+        .hero-education {
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .hero-education h1 {
+            font-size: 2rem;
+        }
+        .hero-education p {
+            font-size: 1rem;
+            max-width: 100%;
+        }
+        .hero-education .hero-icon {
+            font-size: 3.5rem;
+            margin-top: 20px;
+        }
+        .hero-education .btn-hero {
+            padding: 12px 28px;
+            font-size: 0.9rem;
+        }
+        .cta-section {
+            padding: 30px 20px;
+        }
+        .cta-section h3 {
+            font-size: 1.5rem;
+        }
+        .feature-card .feature-icon {
+            font-size: 2.2rem;
+            width: 64px;
+            height: 64px;
+            line-height: 32px;
+        }
+        .pub-slide h3 {
+            font-size: 1.4rem;
+        }
+        .stat-box .stat-number {
+            font-size: 2rem;
+        }
+        .banner-fixe {
+            padding: 20px;
+        }
+        .banner-fixe h3 {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-education h1 {
+            font-size: 1.6rem;
+        }
+        .hero-education .btn-hero,
+        .hero-education .btn-hero-outline {
+            width: 100%;
+            text-align: center;
+        }
+        .hero-education .d-flex {
+            flex-direction: column;
+            gap: 12px !important;
+        }
+        .stat-box {
+            padding: 16px;
+        }
+        .stat-box .stat-number {
+            font-size: 1.6rem;
+        }
+        .stat-box .stat-label {
+            font-size: 0.8rem;
+        }
+        .offre-card {
+            padding: 16px;
+        }
+        .offre-card .offre-prix {
+            font-size: 1.6rem;
+        }
+        .testimonial-card {
+            padding: 16px;
+        }
+        .banner-fixe {
+            padding: 15px;
+        }
+        .banner-fixe h3 {
+            font-size: 1.1rem;
+        }
+        .course-card .course-title {
+            font-size: 1rem;
+        }
+        .course-card .course-body {
+            padding: 14px;
+        }
+        .course-card .course-footer {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .course-card .course-footer a {
+            width: 100%;
+            text-align: center;
+        }
+        .offre-card .offre-features li {
+            font-size: 0.9rem;
+        }
+        .hero-education .btn-hero-outline {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+        .cta-section .btn-cta {
+            padding: 12px 28px;
+            font-size: 0.95rem;
+        }
+        .pub-slide {
+            padding: 30px 20px;
+            min-height: 150px;
+        }
+        .pub-slide h3 {
+            font-size: 1.2rem;
+        }
+        .pub-slide .btn-pub {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ========== HERO ========== -->
+    <div class="hero-education fade-in">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>
+                    Apprenez avec un <br>
+                    <span class="highlight">Chatbot intelligent</span>
+                </h1>
+                <p>
+                    Un système autonome d'apprentissage en ligne qui vous guide à chaque étape
+                    avec un assistant IA pour une expérience éducative unique.
+                </p>
+                <div class="mt-4 d-flex flex-wrap gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'courses:course_list' %}" class="btn-hero">
+                            <i class="fas fa-book-open me-2"></i> Explorer les cours
+                        </a>
+                        <a href="{% url 'chatbot:chat' %}" class="btn-hero-outline">
+                            <i class="fas fa-robot me-2"></i> Parler à Arfa_educ
+                        </a>
+                    {% else %}
+                        <a href="{% url 'core:register' %}" class="btn-hero">
+                            <i class="fas fa-user-plus me-2"></i> Commencer gratuitement
+                        </a>
+                        <a href="{% url 'core:login' %}" class="btn-hero-outline">
+                            <i class="fas fa-sign-in-alt me-2"></i> Se connecter
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="hero-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CARROUSEL PUBLICITAIRE ========== -->
+    <div id="pubCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-bottom: 40px;">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#pubCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#pubCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#pubCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="pub-slide" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <h3>🔥 Offre de lancement : -30% sur Premium</h3>
+                    <p>Jusqu'au 31 août 2026, profitez de 30% de réduction sur tous nos abonnements payants.</p>
+                    <a href="{% url 'users:abonnements' %}" class="btn-pub">Je profite de l'offre</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="pub-slide" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                    <h3>📚 Nouveau cours : "Python pour Data Science"</h3>
+                    <p>Apprenez Python, Pandas, et Matplotlib avec des projets concrets.</p>
+                    <a href="#" class="btn-pub">Voir le cours</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="pub-slide" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                    <h3>🏆 Défi du mois : Gagnez 500 points bonus</h3>
+                    <p>Terminez un cours avant la fin du mois et recevez 500 points bonus.</p>
+                    <a href="#" class="btn-pub">Participer</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#pubCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" style="background: #764ba2; border-radius: 50%;"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#pubCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" style="background: #764ba2; border-radius: 50%;"></span>
+        </button>
+    </div>
+
+    <!-- ========== BANNIÈRE FIXE ========== -->
+    <div class="banner-fixe">
+        <h3><i class="fas fa-gift me-2"></i> Offre spéciale : 1 mois offert sur l'abonnement Pro</h3>
+        <p>Code promo : <strong>PRO2026</strong> – Valable jusqu'au 30 septembre 2026</p>
+        <a href="{% url 'users:abonnements' %}" class="btn-banner">Profiter de l'offre</a>
+    </div>
+
+    <!-- ========== STATISTIQUES ========== -->
+    <h2 class="mb-4 text-center">
+        <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+        E-Learning en chiffres
+    </h2>
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-6">
+            <div class="stat-box">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Cours disponibles</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-box">
+                <div class="stat-number">2 500+</div>
+                <div class="stat-label">Étudiants inscrits</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-box">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Taux de satisfaction</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-box">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Certificats délivrés</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== POURQUOI NOUS CHOISIR ========== -->
+    <h2 class="mb-4 text-center">
+        <i class="fas fa-star" style="color: var(--secondary);"></i>
+        Pourquoi choisir E-Learning ?
+    </h2>
+    <p class="text-center text-muted mb-5" style="max-width: 600px; margin: 0 auto;">
+        Une plateforme conçue pour vous offrir une expérience d'apprentissage moderne et personnalisée.
+    </p>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(79,70,229,0.08); color: #4F46E5;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h5 class="feature-title">Chatbot intelligent</h5>
+                <p class="feature-desc">Un assistant IA disponible 24/7 pour répondre à vos questions et vous guider dans votre apprentissage.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(16,185,129,0.08); color: #10B981;">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h5 class="feature-title">Contenu varié</h5>
+                <p class="feature-desc">Accédez à des cours en vidéo, PDF, texte, quiz interactifs et exercices pratiques.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(245,158,11,0.08); color: #F59E0B;">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h5 class="feature-title">Certificats</h5>
+                <p class="feature-desc">Obtenez des certificats de réussite pour valoriser vos compétences et votre progression.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== OFFRES DU MOMENT ========== -->
+    <h2 class="mb-4 d-flex align-items-center gap-2">
+        <i class="fas fa-tags" style="color: var(--secondary);"></i>
+        Offres du moment
+        <span class="badge bg-danger ms-2">Promo</span>
+    </h2>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="offre-card">
+                <h4>Gratuit</h4>
+                <div class="offre-prix">0 <small>FCFA</small></div>
+                <p class="text-muted">Pour découvrir la plateforme</p>
+                <ul class="offre-features">
+                    <li><i class="fas fa-check-circle"></i> 5 cours gratuits</li>
+                    <li><i class="fas fa-check-circle"></i> Accès aux forums</li>
+                    <li><i class="fas fa-check-circle"></i> Support par email</li>
+                </ul>
+                <a href="{% url 'users:abonnements' %}" class="btn btn-outline-primary w-100">Commencer</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="offre-card popular">
+                <h4>Premium</h4>
+                <div class="offre-prix">2 500 <small>FCFA/mois</small></div>
+                <p class="text-muted">Pour un apprentissage complet</p>
+                <ul class="offre-features">
+                    <li><i class="fas fa-check-circle"></i> Tous les cours</li>
+                    <li><i class="fas fa-check-circle"></i> Certifications incluses</li>
+                    <li><i class="fas fa-check-circle"></i> Support prioritaire</li>
+                </ul>
+                <a href="{% url 'users:abonnements' %}" class="btn btn-primary w-100">Souscrire</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="offre-card">
+                <h4>Pro</h4>
+                <div class="offre-prix">5 000 <small>FCFA/mois</small></div>
+                <p class="text-muted">Pour les professionnels</p>
+                <ul class="offre-features">
+                    <li><i class="fas fa-check-circle"></i> Accès complet</li>
+                    <li><i class="fas fa-check-circle"></i> Coaching personnalisé</li>
+                    <li><i class="fas fa-check-circle"></i> API et rapports avancés</li>
+                </ul>
+                <a href="{% url 'users:abonnements' %}" class="btn btn-outline-primary w-100">Souscrire</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DERNIERS COURS ========== -->
+    <h2 class="mb-4 d-flex align-items-center gap-2">
+        <i class="fas fa-graduation-cap" style="color: var(--primary);"></i>
+        Derniers cours
+        <span class="badge bg-primary ms-2">Nouveautés</span>
+    </h2>
+
+    <div class="row g-4 mb-5">
+        {% for cours in cours_recents %}
+            <div class="col-lg-4 col-md-6">
+                <div class="course-card">
+                    <div class="course-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="course-title">{{ cours.titre|truncatechars:30 }}</h5>
+                            <span class="badge bg-light text-dark rounded-pill">
+                                {{ cours.get_niveau_display }}
+                            </span>
+                        </div>
+                        <p class="text-muted small">{{ cours.description|truncatechars:90 }}</p>
+                    </div>
+                    <div class="course-footer">
+                        <div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">
+                                <i class="fas fa-user me-1"></i> {{ cours.instructeur.username }}
+                            </span>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                <i class="fas fa-book me-1"></i> {{ cours.lecons.count }}
+                            </span>
+                        </div>
+                        <a href="{% url 'courses:course_detail' cours.slug %}" class="btn btn-sm btn-primary-education">
+                            Voir <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-light text-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Aucun cours disponible pour le moment.
+                    {% if user.is_authenticated and user.profile.role == 'enseignant' %}
+                        <a href="{% url 'courses:course_create' %}" class="btn btn-primary-education btn-sm ms-2">
+                            <i class="fas fa-plus"></i> Créer le premier cours
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- ========== TÉMOIGNAGES ========== -->
+    <h2 class="mb-4 text-center">
+        <i class="fas fa-comment-dots" style="color: var(--secondary);"></i>
+        Ce qu'ils disent de nous
+    </h2>
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="avatar">L</div>
+                <p class="testimonial-text">"E-Learning a transformé ma façon d'apprendre. Grâce au chatbot, je progresse chaque jour."</p>
+                <div class="testimonial-author">LIKAMATA</div>
+                <small class="text-muted">Étudiant en Système et Réseaux (SR)</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="avatar">C</div>
+                <p class="testimonial-text">"La plateforme est intuitive, les cours sont bien structurés. J'ai gagné en compétences."</p>
+                <div class="testimonial-author">COSMOS ARFA</div>
+                <small class="text-muted">Genie logiciel</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="avatar">E</div>
+                <p class="testimonial-text">"Les certifications m'ont ouvert des portes. Je recommande vivement E-Learning."</p>
+                <div class="testimonial-author">ETELO</div>
+                <small class="text-muted">etudiant SR</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== APPEL À L'ACTION ========== -->
+    <div class="cta-section">
+        <h3><i class="fas fa-rocket me-2"></i> Prêt à commencer votre aventure ?</h3>
+        <p class="mb-4" style="max-width: 500px; margin: 0 auto;">
+            Rejoignez notre communauté et bénéficiez d'un accompagnement personnalisé grâce à notre chatbot intelligent.
+        </p>
+        <a href="{% url 'courses:course_list' %}" class="btn-cta">
+            <i class="fas fa-arrow-right me-2"></i> Explorer les cours
+        </a>
+    </div>
+
+</div>
+{% endblock %}

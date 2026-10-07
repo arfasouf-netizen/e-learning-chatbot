@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">💬 Messages</h1>
+    
+    {% if chat_list %}
+        <div class="list-group">
+            {% for chat in chat_list %}
+                <a href="{% url 'courses:chat_detail' chat.room_id %}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">
+                                {{ chat.other_user.username }}
+                                <span class="badge {% if chat.other_user.profile.role == 'enseignant' %}bg-success{% else %}bg-info{% endif %} ms-2">
+                                    {{ chat.other_user.profile.get_role_display }}
+                                </span>
+                            </h5>
+                            <p class="mb-1 text-muted small">{{ chat.last_message|default:"Aucun message" }}</p>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-muted">{{ chat.last_time|date:"d/m/Y H:i" }}</small>
+                            {% if chat.unread_count > 0 %}
+                                <span class="badge bg-danger rounded-pill ms-2">{{ chat.unread_count }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-comments fa-4x text-muted mb-3"></i>
+            <h3>Aucune conversation</h3>
+            <p class="text-muted">Commencez une discussion avec un enseignant ou un étudiant.</p>
+            <a href="{% url 'courses:course_list' %}" class="btn btn-primary-education">
+                <i class="fas fa-search"></i> Trouver des personnes
+            </a>
+        </div>
+    {% endif %}
+    
+    <div class="mt-3">
+        <a href="{% url 'core:dashboard' %}" class="btn btn-secondary-education">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

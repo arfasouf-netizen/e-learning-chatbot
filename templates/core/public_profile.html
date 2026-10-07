@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil de {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-4">
+            <!-- Carte de profil -->
+            <div class="card-education">
+                <div class="card-body-education text-center">
+                    <div class="avatar-circle mx-auto mb-3" style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #4F46E5, #7C3AED); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>{{ profile_user.get_full_name|default:profile_user.username }}</h3>
+                    <p class="text-muted">@{{ profile_user.username }}</p>
+                    
+                    <span class="badge {% if profile_user.profile.role == 'enseignant' %}bg-success{% elif profile_user.is_superuser %}bg-danger{% else %}bg-info{% endif %} fs-6">
+                        {% if profile_user.is_superuser %}👑 Administrateur
+                        {% elif profile_user.profile.role == 'enseignant' %}👨‍🏫 Enseignant
+                        {% else %}👨‍🎓 Étudiant{% endif %}
+                    </span>
+                    
+                    {% if profile_user.profile.bio %}
+                        <p class="mt-3">{{ profile_user.profile.bio }}</p>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="stat-number">{{ profile_user.profile.niveau }}</div>
+                            <div class="stat-label">Niveau</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-number">{{ profile_user.profile.points }}</div>
+                            <div class="stat-label">Points XP</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        {% if not user_is_owner %}
+                            <a href="{% url 'courses:chat_start' profile_user.id %}" class="btn btn-primary-education w-100">
+                                <i class="fas fa-envelope"></i> Envoyer un message
+                            </a>
+                        {% else %}
+                            <a href="{% url 'users:profile' %}" class="btn btn-outline-education w-100">
+                                <i class="fas fa-edit"></i> Modifier mon profil
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            <!-- Badges -->
+            <div class="card-education mb-4">
+                <div class="card-header-education">
+                    <i class="fas fa-award"></i> Badges
+                </div>
+                <div class="card-body-education">
+                    {% if badges_list %}
+                        <div class="d-flex flex-wrap gap-3">
+                            {% for badge in badges_list %}
+                                <div class="badge-item text-center" style="width: 80px;">
+                                    <div style="font-size: 2.5rem;">{{ badge.icon }}</div>
+                                    <div class="small">{{ badge.nom }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Aucun badge pour l'instant.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Statistiques -->
+            <div class="card-education mb-4">
+                <div class="card-header-education">
+                    <i class="fas fa-chart-bar"></i> Statistiques
+                </div>
+                <div class="card-body-education">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>📖 Leçons terminées :</strong> {{ lecons_terminees }}</p>
+                            <p><strong>❓ Quiz passés :</strong> {{ quiz_passes }}</p>
+                            <p><strong>✅ Quiz réussis :</strong> {{ quiz_reussis }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>📚 Cours créés :</strong> {{ cours_crees|length }}</p>
+                            <p><strong>📖 Cours suivis :</strong> {{ cours_suivis|length }}</p>
+                            <p><strong>🏅 Badges :</strong> {{ badges_list|length }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cours créés (enseignant) -->
+            {% if profile_user.profile.role == 'enseignant' and cours_crees %}
+            <div class="card-education mb-4">
+                <div class="card-header-education">
+                    <i class="fas fa-book-open"></i> Cours créés
+                </div>
+                <div class="card-body-education">
+                    <div class="list-group">
+                        {% for cours in cours_crees %}
+                            <a href="{% url 'courses:course_detail' cours.slug %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ cours.titre }}</strong>
+                                    <span class="badge bg-primary">{{ cours.lecons.count }} leçons</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Cours suivis (étudiant) -->
+            {% if profile_user.profile.role == 'etudiant' and cours_suivis %}
+            <div class="card-education mb-4">
+                <div class="card-header-education">
+                    <i class="fas fa-graduation-cap"></i> Cours suivis
+                </div>
+                <div class="card-body-education">
+                    <div class="list-group">
+                        {% for cours in cours_suivis %}
+                            <a href="{% url 'courses:course_detail' cours.slug %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ cours.titre }}</strong>
+                                    <span class="badge bg-secondary">{{ cours.get_niveau_display }}</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Retour -->
+            <div class="mt-3">
+                <a href="javascript:history.back()" class="btn btn-secondary-education">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

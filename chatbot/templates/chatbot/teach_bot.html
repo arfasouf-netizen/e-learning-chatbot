@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Enseigner au chatbot - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header" style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); color: white;">
+                    <h4 class="mb-0"><i class="fas fa-brain"></i> Enseigner au chatbot</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">
+                        Ajoutez des connaissances au chatbot pour qu'il puisse répondre aux questions des utilisateurs.
+                    </p>
+
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="question" class="form-label">Question fréquente</label>
+                            <input type="text" class="form-control" id="question" placeholder="Ex: Comment activer mon abonnement ?" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="reponse" class="form-label">Réponse associée</label>
+                            <textarea class="form-control" id="reponse" rows="4" placeholder="Réponse détaillée..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <a href="#" class="btn btn-outline-secondary">Voir les connaissances</a>
+                    </form>
+
+                    <hr>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Cette interface permettra d'alimenter la base de connaissances du chatbot.
+                        <br><strong>Version :</strong> En construction (prochaine étape : intégration OpenAI)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

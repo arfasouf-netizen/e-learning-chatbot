@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}À propos - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="text-center mb-4">📖 À propos de E-Learning</h1>
+    
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card-education">
+                <div class="card-body-education">
+                    <h3>🎯 Notre mission</h3>
+                    <p>
+                        E-Learning est une plateforme d'apprentissage en ligne conçue pour rendre l'éducation 
+                        accessible à tous. Notre mission est de fournir des ressources pédagogiques de qualité, 
+                        un accompagnement personnalisé et des outils modernes pour faciliter l'apprentissage.
+                    </p>
+                    
+                    <h3>🌟 Nos valeurs</h3>
+                    <ul>
+                        <li><strong>Accessibilité</strong> : L'éducation pour tous, partout et à tout moment</li>
+                        <li><strong>Qualité</strong> : Des contenus rigoureux et adaptés à chaque niveau</li>
+                        <li><strong>Innovation</strong> : Des technologies modernes au service de l'apprentissage</li>
+                        <li><strong>Communauté</strong> : Un espace d'échange et de partage entre apprenants</li>
+                    </ul>
+                    
+                    <h3>🤖 Arfa_educ</h3>
+                    <p>
+                        Arfa_educ est notre assistant pédagogique intelligent, disponible 24h/24 pour 
+                        répondre à vos questions, vous guider dans votre apprentissage et vous recommander 
+                        les meilleurs contenus.
+                    </p>
+                    
+                    <h3>👨‍💻 L'équipe</h3>
+                    <p>
+                        Notre équipe est composée de passionnés d'éducation et de technologie, engagés à 
+                        créer une expérience d'apprentissage unique et enrichissante.
+                    </p>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'core:index' %}" class="btn btn-primary-education">
+                            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

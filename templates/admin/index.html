@@ -1,0 +1,25 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- ===== TITRE DU TABLEAU DE BORD ===== -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <h1 class="display-6">📊 Tableau de bord</h1>
+            <hr>
+        </div>
+    </div>
+
+    <!-- ===== CARTES STATISTIQUES SUPPRIMÉES ===== -->
+    <!-- Les variables total_users, total_cours, etc. ne sont plus affichées -->
+
+    <!-- ===== CONTENU ADMIN PAR DÉFAUT (groupes, modèles, actions récentes) ===== -->
+    {{ block.super }}
+</div>
+{% endblock %}

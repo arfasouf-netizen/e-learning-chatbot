@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ cours.titre }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- En-tête -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'courses:course_list' %}">Cours</a></li>
+            <li class="breadcrumb-item active">{{ cours.titre }}</li>
+        </ol>
+    </nav>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ cours.titre }}</h2>
+            <div>
+                <span class="badge bg-primary">{{ cours.categorie.nom|default:"Général" }}</span>
+                <span class="badge bg-info">{{ cours.get_niveau_display }}</span>
+                {% if cours.est_publie %}
+                    <span class="badge bg-success">Publié</span>
+                {% else %}
+                    <span class="badge bg-warning">Brouillon</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-body">
+            <p>{{ cours.description }}</p>
+            <small class="text-muted">Par {{ cours.instructeur.username }} - {{ cours.created_at|date:"d/m/Y" }}</small>
+        </div>
+    </div>
+
+    <!-- Leçons -->
+    <div class="mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4>📖 Leçons ({{ lecons.count }})</h4>
+            {% if cours.instructeur == user %}
+                <a href="{% url 'courses:add_lecon' cours.id %}" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus"></i> Ajouter une leçon
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="list-group mt-3">
+            {% for lecon in lecons %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>{{ lecon.ordre }}. {{ lecon.titre }}</strong>
+                            <br>
+                            <span class="badge bg-secondary">{{ lecon.get_type_display }}</span>
+                            {% if lecon.type == 'video' and lecon.video_url %}
+                                <span class="badge bg-danger"><i class="fas fa-play"></i> Vidéo</span>
+                            {% endif %}
+                            {% if lecon.type == 'fichier' and lecon.fichier %}
+                                <span class="badge bg-primary"><i class="fas fa-file"></i> Fichier</span>
+                            {% endif %}
+                            {% if lecon.description %}
+                                <br><small class="text-muted">{{ lecon.description|truncatechars:100 }}</small>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <span class="badge bg-info">{{ lecon.type }}</span>
+                            {% if lecon.quiz %}
+                                <a href="{% url 'courses:quiz_detail' lecon.id %}" class="btn btn-sm btn-warning ms-2">
+                                    <i class="fas fa-question-circle"></i> Quiz
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Vidéo YouTube -->
+                    {% if lecon.type == 'video' and lecon.video_url %}
+                        <div class="mt-2">
+                            {% with lecon.video_url|cut:"watch?v=" as video_id %}
+                                {% with video_id|cut:"&" as clean_id %}
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/{{ clean_id }}" 
+                                            frameborder="0" 
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                {% endwith %}
+                            {% endwith %}
+                        </div>
+                    {% endif %}
+
+                    <!-- Texte -->
+                    {% if lecon.type == 'texte' and lecon.contenu %}
+                        <div class="mt-2 p-2 bg-light rounded">
+                            {{ lecon.contenu|linebreaks }}
+                        </div>
+                    {% endif %}
+
+                    <!-- PDF type PDF -->
+                    {% if lecon.type == 'pdf' and lecon.contenu %}
+                        <div class="mt-2">
+                            <a href="{{ lecon.contenu }}" target="_blank" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-file-pdf"></i> Voir le PDF
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <!-- Fichier type Fichier -->
+                    {% if lecon.type == 'fichier' and lecon.fichier %}
+                        <div class="mt-2">
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="{{ lecon.fichier.url }}" download class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-download"></i> Télécharger
+                                </a>
+                                <a href="{{ lecon.fichier.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-external-link-alt"></i> Ouvrir
+                                </a>
+                            </div>
+
+                            <!-- APERÇU PDF -->
+                            {% if lecon.fichier.url|lower|slice:"-3:" == "pdf" %}
+                                <div class="mt-2 border rounded p-2 bg-light">
+                                    <embed src="{{ lecon.fichier.url }}" type="application/pdf" width="100%" height="500px" />
+                                    <small class="text-muted d-block text-center mt-1">📄 Aperçu du PDF</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="text-muted">Aucune leçon pour ce cours.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="mt-3">
+            {% if cours.instructeur == user and not cours.est_publie %}
+                <a href="{% url 'courses:publier_cours' cours.id %}" class="btn btn-success">
+                    <i class="fas fa-check"></i> Publier
+                </a>
+            {% endif %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'courses:generer_certificat' cours.id %}" class="btn btn-warning">
+                    <i class="fas fa-award"></i> Certificat
+                </a>
+            {% endif %}
+            <a href="{% url 'courses:forum_list' cours.id %}" class="btn btn-info">
+                <i class="fas fa-comments"></i> Forum
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

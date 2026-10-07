@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistiques - E-Learning{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        text-align: center;
+        border-left: 4px solid #4F46E5;
+        height: 100%;
+    }
+    .stat-card .stat-number {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #4F46E5;
+    }
+    .stat-card .stat-label {
+        font-size: 0.9rem;
+        color: #6B7280;
+    }
+    .stat-card .stat-icon {
+        font-size: 2rem;
+        opacity: 0.2;
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+    }
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+    }
+    .chart-container {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+    }
+    .chart-container canvas {
+        max-height: 300px;
+        width: 100% !important;
+    }
+    .table-responsive {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    .table {
+        margin-bottom: 0;
+    }
+    .table thead th {
+        background: #4F46E5;
+        color: white;
+        border: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">📊 Statistiques de connexion</h1>
+    
+    <!-- Cartes récapitulatives -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-number">{{ total_visites }}</div>
+                <div class="stat-label">Total des visites</div>
+                <div class="stat-icon"><i class="fas fa-eye"></i></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="border-left-color: #10B981;">
+                <div class="stat-number">{{ total_utilisateurs }}</div>
+                <div class="stat-label">Utilisateurs uniques</div>
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="border-left-color: #F59E0B;">
+                <div class="stat-number">{{ visites_par_jour|last }}</div>
+                <div class="stat-label">Visites aujourd'hui</div>
+                <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Graphique -->
+    <div class="chart-container">
+        <h5 class="mb-3">📈 Visites des 7 derniers jours</h5>
+        <canvas id="visitesChart"></canvas>
+    </div>
+    
+    <!-- Pages populaires -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h5 class="mb-3">🔥 Pages les plus visitées</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Page</th>
+                                <th>Visites</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for page in pages_populaires %}
+                                <tr>
+                                    <td>{{ page.page_visited|default:"Accueil" }}</td>
+                                    <td>{{ page.count }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2" class="text-center">Aucune donnée</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dernières connexions -->
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h5 class="mb-3">🕐 Dernières connexions</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Page</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in dernieres_connexions %}
+                                <tr>
+                                    <td>{{ log.user.username|default:"Anonyme" }}</td>
+                                    <td>{{ log.page_visited|default:"/" }}</td>
+                                    <td>{{ log.date|date:"d/m/Y H:i" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center">Aucune connexion</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('visitesChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ jours|safe }},
+            datasets: [{
+                label: 'Visites',
+                data: {{ visites_par_jour|safe }},
+                backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                borderColor: '#4F46E5',
+                borderWidth: 2,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

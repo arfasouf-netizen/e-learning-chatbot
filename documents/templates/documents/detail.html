@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ document.titre }}</h1>
+        <a href="{% url 'documents:liste' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Retour</a>
+    </div>
+    <p><strong>Type :</strong> {{ document.get_type_display }}</p>
+    <p><strong>Date d'import :</strong> {{ document.date_import|date:"d/m/Y H:i" }}</p>
+    {% if document.cours %}
+        <p><strong>Cours associé :</strong> {{ document.cours.titre }}</p>
+    {% endif %}
+    <p><strong>Description :</strong> {{ document.description }}</p>
+    <hr>
+    <h5>Texte extrait :</h5>
+    <div class="p-3 bg-light rounded" style="max-height: 400px; overflow-y: auto; white-space: pre-wrap;">
+        {{ document.contenu_extrait|default:"(Aucun texte extrait)" }}
+    </div>
+</div>
+{% endblock %}

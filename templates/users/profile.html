@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-education">
+                <div class="card-header-education">
+                    <i class="fas fa-user-circle"></i> Mon profil
+                </div>
+                <div class="card-body-education">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Nom d'utilisateur :</strong> {{ user.username }}</p>
+                            <p><strong>Prénom :</strong> {{ user.first_name|default:"Non renseigné" }}</p>
+                            <p><strong>Nom :</strong> {{ user.last_name|default:"Non renseigné" }}</p>
+                            <p><strong>Email :</strong> {{ user.email }}</p>
+                            <p><strong>Téléphone :</strong> {{ user.profile.phone|default:"Non renseigné" }}</p>
+                            <p><strong>Matricule :</strong> {{ user.profile.matricule|default:"Non renseigné" }}</p>
+                            <p><strong>Niveau d'étude :</strong> {{ user.profile.niveau_etude|default:"Non renseigné" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Rôle :</strong>
+                                {% if user.profile.role == 'enseignant' %}
+                                    <span class="badge badge-role enseignant">👨‍🏫 Enseignant</span>
+                                {% elif user.profile.role == 'etudiant' %}
+                                    <span class="badge badge-role etudiant">👨‍🎓 Étudiant</span>
+                                {% elif user.is_superuser %}
+                                    <span class="badge badge-role admin">👑 Administrateur</span>
+                                {% endif %}
+                            </p>
+                            <p><strong>Abonnement :</strong>
+                                {% if user.profile.abonnement_actif %}
+                                    <span class="badge bg-success">✅ Actif</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">❌ Inactif</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ===== GAMIFICATION ===== -->
+                    <div class="mt-4">
+                        <h4>🏅 Gamification</h4>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ user.profile.niveau }}</div>
+                                    <div class="stat-label">Niveau</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ user.profile.points }}</div>
+                                    <div class="stat-label">Points XP</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ badges_count|default:"0" }}</div>
+                                    <div class="stat-label">Badges</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progression -->
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Progression vers niveau {{ user.profile.niveau|add:"1" }}</span>
+                                <span>{{ user.profile.points }} / {{ user.profile.xp_prochain_niveau }} XP</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" 
+                                     style="width: {{ xp_progression|default:"0" }}%;" 
+                                     role="progressbar">
+                                    {{ xp_progression|default:"0" }}%
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badges -->
+                        <div class="mt-3">
+                            <h5>🏅 Mes badges</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for badge in badges_list %}
+                                    <div class="badge-item text-center p-2 border rounded" style="width: 100px;">
+                                        <div style="font-size: 2rem;">{{ badge.icon }}</div>
+                                        <div class="small">{{ badge.nom }}</div>
+                                    </div>
+                                {% empty %}
+                                    <p class="text-muted">Aucun badge pour l'instant. Continuez à apprendre !</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <a href="{% url 'core:dashboard' %}" class="btn btn-secondary-education">
+                            <i class="fas fa-arrow-left"></i> Retour
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

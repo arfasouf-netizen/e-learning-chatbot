@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ article.titre }} - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'blog:liste' %}">Blog</a></li>
+            <li class="breadcrumb-item active">{{ article.titre }}</li>
+        </ol>
+    </nav>
+
+    <article>
+        <h1>{{ article.titre }}</h1>
+        <div class="text-muted mb-3">
+            <i class="fas fa-user"></i> {{ article.auteur.username }} &nbsp;
+            <i class="fas fa-calendar"></i> {{ article.date_publication|date:"d/m/Y à H:i" }} &nbsp;
+            {% if article.categorie %}
+                <i class="fas fa-tag"></i> {{ article.categorie.nom }}
+            {% endif %}
+        </div>
+
+        {% if article.image %}
+            <img src="{{ article.image.url }}" class="img-fluid rounded mb-4" alt="{{ article.titre }}">
+        {% endif %}
+
+        <div class="content">
+            {{ article.contenu|safe }}
+        </div>
+    </article>
+
+    <!-- Articles similaires -->
+    {% if articles_similaires %}
+        <hr>
+        <h4 class="mt-4">📖 Articles similaires</h4>
+        <div class="row g-3">
+            {% for sim in articles_similaires %}
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ sim.titre }}</h6>
+                            <a href="{% url 'blog:detail' sim.slug %}" class="btn btn-sm btn-outline-primary">Lire</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+<!-- ========== SECTION COMMENTAIRES ========== -->
+<hr>
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <h4><i class="fas fa-comments"></i> Commentaires ({{ commentaires.count }})</h4>
+
+        <!-- Liste des commentaires -->
+        {% if commentaires %}
+            <div class="mb-4">
+                {% for commentaire in commentaires %}
+                    <div class="d-flex align-items-start mb-3 p-3 bg-light rounded">
+                        <img src="{{ commentaire.get_gravatar }}" class="rounded-circle me-3" width="48" height="48" alt="Avatar">
+                        <div>
+                            <strong>
+                                {% if commentaire.auteur %}
+                                    {{ commentaire.auteur.username }}
+                                {% else %}
+                                    {{ commentaire.pseudo|default:"Anonyme" }}
+                                {% endif %}
+                            </strong>
+                            <small class="text-muted ms-2">{{ commentaire.date_creation|date:"d/m/Y H:i" }}</small>
+                            <p class="mb-0 mt-1">{{ commentaire.contenu }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">Aucun commentaire pour le moment. Soyez le premier à réagir !</p>
+        {% endif %}
+
+        <!-- Formulaire d'ajout de commentaire -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Laisser un commentaire</h5>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    {% if not user.is_authenticated %}
+                        <div class="mb-3">
+                            <label for="id_pseudo" class="form-label">Pseudo</label>
+                            {{ form.pseudo }}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            Vous êtes connecté en tant que <strong>{{ user.username }}</strong>.
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="id_contenu" class="form-label">Commentaire</label>
+                        {{ form.contenu }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Publier
+                    </button>
+                </form>
+                {% if not user.is_authenticated %}
+                    <small class="text-muted">Votre commentaire sera visible après validation par un modérateur.</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

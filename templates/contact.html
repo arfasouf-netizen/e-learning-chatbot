@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">📧 Nous contacter</h1>
+            
+            <div class="card-education">
+                <div class="card-body-education">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Nom complet</label>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea name="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-education">
+                            <i class="fas fa-paper-plane"></i> Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p>Vous pouvez aussi nous joindre par email : <strong>contact@elearning.com</strong></p>
+                <p>Ou par téléphone : <strong>+237 6X XX XX XX</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

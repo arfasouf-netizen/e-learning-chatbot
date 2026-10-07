@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer un quiz{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">📝 Créer un quiz</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Leçon associée</label>
+                            <select name="lecon" class="form-select" required>
+                                <option value="">-- Choisir une leçon --</option>
+                                {% for lecon in lecons %}
+                                    <option value="{{ lecon.id }}">{{ lecon.cours.titre }} - {{ lecon.titre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Titre du quiz</label>
+                            <input type="text" name="titre" class="form-control" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Score pour réussite (%)</label>
+                            <input type="number" name="score" class="form-control" value="70" min="0" max="100">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Créer le quiz
+                        </button>
+                        <a href="{% url 'courses:my_courses' %}" class="btn btn-secondary">Annuler</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

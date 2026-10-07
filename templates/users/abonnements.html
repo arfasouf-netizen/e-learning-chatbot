@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Abonnements - E-Learning{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="text-center mb-4">📋 Nos abonnements</h1>
+    
+    {% if abonnement_actif %}
+        <div class="alert alert-success text-center">
+            ✅ Votre abonnement est actif jusqu'au <strong>{{ abonnement_fin|date:"d/m/Y" }}</strong>
+            {% if user.profile.role == 'enseignant' %}
+                <br><small>👨‍🏫 Vous êtes enseignant, vous avez accès à toutes les fonctionnalités !</small>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <div class="row">
+        {% for abonnement in abonnements %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 {% if abonnement_actif %}border-success{% endif %}">
+                    <div class="card-header text-center {% if abonnement.type == 'gratuit' %}bg-light{% else %}bg-primary text-white{% endif %}">
+                        <h3>{{ abonnement.nom }}</h3>
+                        <h2>{{ abonnement.prix }} FCFA</h2>
+                        <small>par {{ abonnement.get_type_display }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ abonnement.description }}</p>
+                        <ul class="list-unstyled">
+                            {% for fonction in abonnement.fonctionnalites.split|slice:":-1" %}
+                                <li>✅ {{ fonction }}</li>
+                            {% empty %}
+                                <li>✅ Accès aux cours</li>
+                                <li>✅ Quiz et évaluations</li>
+                                <li>✅ Chatbot intelligent</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="card-footer text-center">
+                        {% if abonnement_actif %}
+                            <button class="btn btn-success" disabled>✅ Actif</button>
+                        {% else %}
+                            {% if abonnement.prix == 0 %}
+                                <a href="{% url 'users:activer_gratuit' abonnement.id %}" class="btn btn-primary">
+                                    S'abonner gratuitement
+                                </a>
+                            {% else %}
+                                <a href="{% url 'users:paiement_mobile_money' abonnement.id %}" class="btn btn-primary">
+                                    <i class="fas fa-mobile-alt me-2"></i> Payer par Mobile Money
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

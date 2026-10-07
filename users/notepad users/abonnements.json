@@ -1,0 +1,38 @@
+[
+  {
+    "model": "users.abonnement",
+    "pk": 1,
+    "fields": {
+      "nom": "Abonnement Gratuit",
+      "type": "gratuit",
+      "description": "Accès aux cours de base sans frais",
+      "fonctionnalites": "Accès aux cours gratuits\nSupport limité par email",
+      "prix": 0,
+      "duree_jours": 30
+    }
+  },
+  {
+    "model": "users.abonnement",
+    "pk": 2,
+    "fields": {
+      "nom": "Abonnement Premium",
+      "type": "premium",
+      "description": "Accès illimité à tous les cours",
+      "fonctionnalites": "Accès à tous les cours\nCertifications incluses\nSupport prioritaire",
+      "prix": 5000,
+      "duree_jours": 30
+    }
+  },
+  {
+    "model": "users.abonnement",
+    "pk": 3,
+    "fields": {
+      "nom": "Abonnement Pro",
+      "type": "pro",
+      "description": "Accès complet + coaching personnalisé",
+      "fonctionnalites": "Accès à tous les cours\nCertifications\nCoaching personnalisé\nAPI et rapports avancés",
+      "prix": 10000,
+      "duree_jours": 30
+    }
+  }
+]
